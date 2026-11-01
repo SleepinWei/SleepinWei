@@ -26,6 +26,35 @@ An evidence-grounded browser agent that combines **LLM planning with Jev action 
 
 **[Explore the repository →](https://github.com/SleepinWei/Jev-LongSeq)**
 
+### Virtual Desktop · Browser execution, local rendering
+
+**Run pages remotely; draw them locally.** An experimental runtime for browser agents: Chromium keeps real JavaScript, DOM, CSS, and layout on the server, while a local CanvasKit viewer replays native Skia drawing records.
+
+<a href="https://github.com/SleepinWei/virtual-desktop"><img src="assets/virtual-desktop-native-preview-20261030.png" width="100%" alt="Virtual Desktop native viewer displaying Bilibili after human takeover, with direct typing in the real search field" /></a>
+
+<sub>Real native-viewer capture after human takeover and direct typing on Bilibili, 2026-10-30. Static-image preview; video and strict text fidelity remain unvalidated. <a href="assets/virtual-desktop-preview.sources.md">Preview sources</a>.</sub>
+
+- **Share one running page:** agent actions and human takeover, direct typing, and viewer reconnect without restarting the execution browser.
+- **Replay native drawing records:** SKP and layer metadata, with independently cached font and image resources.
+- **Test by URL:** paste configured HTTPS addresses, including Bilibili homepage and search previews; switching saves and restores cookies/localStorage.
+
+`Chromium` `C++` `Skia / SKP` `CanvasKit` `Node.js`
+
+<details>
+<summary>Measured advantages, costs, and current limits</summary>
+
+In a controlled fixture benchmark on 2026-10-30 (Apple M4 / 16 GiB, 960×720, two rounds of 20 actions), native replay and the stock Chrome 156 → lossless PNG control both passed the whole-image and seven-region quality checks:
+
+- **Execution resources:** 43–51% less execution CPU (29–37% including the gateway), about 44% lower summed execution RSS, and about 90% fewer warmed HTTP response-body bytes.
+- **Client and latency costs:** about 2.7× client CPU; action-to-local-presentation ACK p95 of 122–124 ms versus 106–115 ms; combined CPU 14–27% higher. A new viewer initially downloads about 4.26 MiB.
+- **Attribution and coverage:** the RSS gap includes runtime minimization/background-service differences; the same-binary control showed no RSS saving. Bilibili and JPEG80 strict local quality checks remain unpassed. Optimized video streaming, full OS VMs, and production multi-tenant capacity were not benchmarked.
+
+These are small local-fixture results, not a general website or production cost claim. Complete server-raster bypass, full animation/video support, and production multi-tenant isolation remain unvalidated.
+
+</details>
+
+**[Explore the repository →](https://github.com/SleepinWei/virtual-desktop)** · **[Benchmarks & limits](https://github.com/SleepinWei/virtual-desktop/blob/main/docs/PERFORMANCE_COMPARISON.md)** · **[Native composition preview](https://github.com/SleepinWei/virtual-desktop/blob/main/docs/screenshots/native-composition.png)**
+
 ### Our Where · A shared photo atlas
 
 **Give every memory a place.** A photo map for revisiting trips and sharing places with friends, available on the web, iOS, and Android.
