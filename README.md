@@ -7,133 +7,73 @@
   Exploring agent systems, computer graphics, and AI applications.
 </p>
 
-<!-- <p align="center">
-  <a href="#projects">Projects</a> &nbsp;·&nbsp;
-  <a href="https://sleepinwei.github.io/ValleyTown/">Visit ValleyTown ↗</a>
-</p> -->
+<h2>Projects</h2>
 
-## Projects
+<h3>LedgerAsk · AaaS Platform</h3>
 
-### Jev LongSeq · Browser agents for long tasks
+<p>A cross-border trade workspace that reads contracts and invoices, suggests line-by-line matches, and queues discrepancies for review. Confirmed changes write back to Feishu Bitable.</p>
 
-An evidence-grounded browser agent that combines **LLM planning with Jev action selection**. It breaks work into stages, tracks progress across pages, and reads back changes to verify what actually happened.
+<p>
+  <a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat"><img src="assets/ledgerask-aaas-demo.webp" width="100%" alt="LedgerAsk’s public demo showing a proposed contract-to-invoice allocation, two follow-up items, and a Feishu write-back review" /></a><br />
+  <sub>Public demo · Contract-to-invoice matching and review.</sub>
+</p>
 
-- **Plan, act, verify:** event-driven replanning, task contracts, and source-linked memory.
-- **Inspect the run:** Trace Studio for browser replay, decisions, and model usage.
-- **Improve with evidence:** evaluation tooling and an autoresearch loop for testing individual changes.
+<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat"><strong>Open the demo</strong></a> · <a href="https://agent.1000flow.com/">Platform</a></p>
 
-`Python` `Playwright` `BrowserGym` `Agent Evaluation`
+<h3>Scene Renderer</h3>
 
-**[Explore the repository →](https://github.com/SleepinWei/Jev-LongSeq)**
+<p>A C++17 renderer with native Metal and Vulkan backends. It renders forests and underwater lighting in real time and uses offline light transport for fur and pool caustics.</p>
 
-### Virtual Desktop · Browser execution, local rendering
+<p>
+  <a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md"><img src="assets/scene-renderer-cover-v3.jpg" width="100%" alt="Scene Renderer montage of underwater sun shafts, a procedural forest, path-traced fur, and photon-mapped pool caustics" /></a><br />
+  <sub>Rendering montage · <a href="assets/scene-renderer-cover-v3.sources.md">Image sources</a></sub>
+</p>
 
-**Run pages remotely; draw them locally.** An experimental runtime for browser agents: Chromium keeps real JavaScript, DOM, CSS, and layout on the server, while a local CanvasKit viewer replays native Skia drawing records.
+<p><a href="https://github.com/SleepinWei/Scene-Renderer"><strong>Repository</strong></a> · <a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Rendering gallery</a></p>
 
-<a href="https://github.com/SleepinWei/virtual-desktop"><img src="assets/virtual-desktop-native-preview-20261030.png" width="100%" alt="Virtual Desktop native viewer displaying Bilibili after human takeover, with direct typing in the real search field" /></a>
+<h3>WeChatBot</h3>
 
-<sub>Real native-viewer capture after human takeover and direct typing on Bilibili, 2026-10-30. Static-image preview; video and strict text fidelity remain unvalidated. <a href="assets/virtual-desktop-preview.sources.md">Preview sources</a>.</sub>
+<p>A WeChat group bot that turns photos of financial documents into a local inbox. It uses on-device capture and local OCR, flags fields for review, and can reply in the group after processing.</p>
 
-- **Share one running page:** agent actions and human takeover, direct typing, and viewer reconnect without restarting the execution browser.
-- **Replay native drawing records:** SKP and layer metadata, with independently cached font and image resources.
-- **Test by URL:** paste configured HTTPS addresses, including Bilibili homepage and search previews; switching saves and restores cookies/localStorage.
+<p>
+  <a href="assets/wechatbot-inbox.webp"><img src="assets/wechatbot-inbox.webp" width="100%" alt="WeChatBot’s document inbox showing three sample document types, OCR fields, and an item awaiting review" /></a><br />
+  <sub>Local inbox · Synthetic sample documents.</sub>
+</p>
 
-`Chromium` `C++` `Skia / SKP` `CanvasKit` `Node.js`
+<h3>Our Where</h3>
 
-<details>
-<summary>Measured advantages, costs, and current limits</summary>
+<p>A shared photo atlas for web, iOS, and Android. Import geotagged photos, revisit trips on an interactive map, and invite friends to a shared space.</p>
 
-In a controlled fixture benchmark on 2026-10-30 (Apple M4 / 16 GiB, 960×720, two rounds of 20 actions), native replay and the stock Chrome 156 → lossless PNG control both passed the whole-image and seven-region quality checks:
+<p>
+  <a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><img src="assets/our-where-preview.jpg" width="100%" alt="Our Where on iOS showing a Shanghai map with photo clusters, thumbnails, and a member selector" /></a><br />
+  <sub>iOS capture · AI-generated Shanghai sample photos.</sub>
+</p>
 
-- **Execution resources:** 43–51% less execution CPU (29–37% including the gateway), about 44% lower summed execution RSS, and about 90% fewer warmed HTTP response-body bytes.
-- **Client and latency costs:** about 2.7× client CPU; action-to-local-presentation ACK p95 of 122–124 ms versus 106–115 ms; combined CPU 14–27% higher. A new viewer initially downloads about 4.26 MiB.
-- **Attribution and coverage:** the RSS gap includes runtime minimization/background-service differences; the same-binary control showed no RSS saving. Bilibili and JPEG80 strict local quality checks remain unpassed. Optimized video streaming, full OS VMs, and production multi-tenant capacity were not benchmarked.
+<p><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><strong>Open the web app</strong></a> · <a href="https://testflight.apple.com/join/T3RZgGg7">iOS TestFlight</a> · <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android beta</a></p>
 
-These are small local-fixture results, not a general website or production cost claim. Complete server-raster bypass, full animation/video support, and production multi-tenant isolation remain unvalidated.
+<h2>Hackathon</h2>
 
-</details>
+<h3>Jev LongSeq</h3>
 
-**[Explore the repository →](https://github.com/SleepinWei/virtual-desktop)** · **[Benchmarks & limits](https://github.com/SleepinWei/virtual-desktop/blob/main/docs/PERFORMANCE_COMPARISON.md)** · **[Native composition preview](https://github.com/SleepinWei/virtual-desktop/blob/main/docs/screenshots/native-composition.png)**
+<p>A browser agent for multi-step tasks. An LLM plans across pages, Jev selects actions, and the agent reads back changes to verify them. Trace Studio lets you replay the run and inspect the evidence behind each step.</p>
 
-### Our Where · A shared photo atlas
+<p>
+  <a href="https://github.com/SleepinWei/Jev-LongSeq"><img src="assets/jev-longseq-trace.webp" width="100%" alt="Jev LongSeq Trace Studio replaying a local catalog task with its execution timeline and decision inspector" /></a><br />
+  <sub>Trace Studio · Replay of a rule-based catalog demo.</sub>
+</p>
 
-**Give every memory a place.** A photo map for revisiting trips and sharing places with friends, available on the web, iOS, and Android.
+<p><a href="https://github.com/SleepinWei/Jev-LongSeq"><strong>Repository</strong></a></p>
 
-<a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><img src="assets/our-where-preview.jpg" width="100%" alt="Our Where running on iOS: a Shanghai photo map with photo thumbnails, green photo clusters, and a member selector" /></a>
+<h3>ValleyTown</h3>
 
-<sub>Preview from an iOS recording using AI-generated Shanghai sample photos.</sub>
+<p>A shared HD-2D town with 24 agent residents. Their individual memories and relationships shape daily routines and stories that visitors can follow as the town changes with the time of day and weather.</p>
 
-- **Explore your photos:** import photos, read capture locations when available, and unfold nearby shots on an interactive map. Photos without GPS are welcome too.
-- **Share a space:** public and private spaces, invitation links, and membership controls for a shared photo collection.
-- **Keep memories close:** full-size photo viewing, location edits with undo, and cached photo previews for offline viewing.
+<p>
+  <a href="https://sleepinwei.github.io/ValleyTown/"><img src="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png" width="100%" alt="ValleyTown’s shared viewer showing the HD-2D town and a live resident panel" /></a><br />
+  <sub>Live viewer · The town and its residents.</sub>
+</p>
 
-`JavaScript` `Node.js` `Leaflet` `Supabase` `Swift` `Java`
-
-**[Open Our Where ↗](https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/)** · **[Android beta](https://github.com/SleepinWei/our-where-releases/releases/latest)** · **[iOS TestFlight](https://testflight.apple.com/join/T3RZgGg7)**
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>ValleyTown</h3>
-      <a href="https://github.com/SleepinWei/ValleyTown"><img src="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png" width="100%" alt="ValleyTown: an HD-2D town with a shared world and resident activity panel" /></a>
-      <p><strong>A shared world, with individual stories.</strong></p>
-      <p>An HD-2D agent town with 24 residents, individual memories, and evolving relationships. Visitors watch the same world; an administrator's browser runs the simulation.</p>
-      <p>Day–night cycles, changing weather, and resident stories make agent behavior something you can explore.</p>
-      <p><code>TypeScript</code> <code>React</code> <code>Three.js</code> <code>Supabase</code></p>
-      <p><a href="https://sleepinwei.github.io/ValleyTown/"><strong>Live demo ↗</strong></a> · <a href="https://github.com/SleepinWei/ValleyTown">Repository</a></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Scene Renderer</h3>
-      <a href="https://github.com/SleepinWei/Scene-Renderer"><img src="assets/scene-renderer-cover-v3.jpg" width="100%" alt="Scene Renderer cover montage: realtime underwater sun shafts and procedural forest, path-traced fur, and photon-mapped pool caustics" /></a>
-      <p><sub>Cover montage adapted from project captures; path-traced panels use OIDN. <a href="assets/scene-renderer-cover-v3.sources.md">Cover sources</a> · <a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Original renders</a></sub></p>
-      <p><strong>Real-time worlds and offline light transport.</strong></p>
-      <p>A C++17 renderer with native Metal and Vulkan backends, a shared RHI, and a common GLSL shader pipeline. Immutable scene snapshots connect the logic and render threads.</p>
-      <p>Real-time PBR, GTAO, soft shadows, atmospheric scattering, voxel clouds, and FFT water; underwater views add sun shafts, refraction, and seabed caustics. Procedural forests and virtual-textured terrain extend the natural scenes.</p>
-      <p>CPU/Metal/Vulkan path tracing shares geometry BLAS/TLAS and supports textured materials, fur, cloth, refraction, and medium scattering. CPU BDPT and fixed-radius photon mapping render caustics; OIDN denoising is optional.</p>
-      <p><code>C++17</code> <code>Metal</code> <code>Vulkan</code> <code>GLSL</code> <code>Path Tracing</code></p>
-      <p><a href="https://github.com/SleepinWei/Scene-Renderer"><strong>Repository →</strong></a> · <a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Gallery</a> · <a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/system-design.md">System design</a><br /><sub>Started as a team project for Tongji University's Computer Graphics course; expanded through continued iteration.</sub></p>
-    </td>
-  </tr>
-</table>
-
-### ARC Agent / Octos Harness
-
-**Making coding agents easier to measure and improve.** Extends the Octos harness with execution traces, diagnostics, budget tracking, and an autoresearch controller. Candidate changes are compared through controlled experiments and independent acceptance checks, with the aim of reducing token usage and latency while preserving task correctness.
-
-`Python` `Agent Harnesses` `Observability` `Autoresearch`
-
-### LedgerAsk
-
-**From trade documents to a reviewable ledger.** A commodity trade ledger application with invoice uploads, OCR, human review and confirmation, and ledger exports. Multi-tenant roles, private attachments, and durable background jobs support the workflow from document intake to structured records.
-
-<a href="https://sleepinwei.github.io/ledgerask/"><img src="assets/ledgerask-preview.webp" width="100%" alt="LedgerAsk running in a demo environment: invoice and contract summaries, a document review workflow, matching, and ledger exports" /></a>
-
-<sub>Application preview from an isolated demo environment using synthetic trade documents.</sub>
-
-`Next.js` `TypeScript` `FastAPI` `PostgreSQL` `OCR`
-
-**[Visit LedgerAsk ↗](https://1000flow.com)**
-
-### More Experiments
-
-| Project | What it does |
-| --- | --- |
-| **MemoryBridge** | A private, collaborative memory map for close friends. Combines photos, places, dates, and stories into shared memory Pins, with reviewable AI suggestions. Built with Expo and React Native for OpenAI Build Week. |
-| **WeChat Notify Bridge** | Connects phone notifications to a desktop workflow studio, with visual editing for business process steps, conditions, and reminders. |
-
-## Toolbox
-
-| Area | Tools I use across these projects |
-| --- | --- |
-| **Agents & AI** | Python · Playwright · BrowserGym · MCP · model APIs |
-| **Graphics** | C++17 · Metal · Vulkan · OpenGL · GLSL · Three.js |
-| **Web & Mobile** | TypeScript · React · Next.js · Expo · React Native |
-| **Data & Services** | FastAPI · PostgreSQL · Supabase |
-
----
-
-<p align="center"><sub>From execution traces to rendered scenes — building things I can inspect, understand, and keep improving.</sub></p>
+<p><a href="https://sleepinwei.github.io/ValleyTown/"><strong>Visit the town</strong></a> · <a href="https://github.com/SleepinWei/ValleyTown">Repository</a></p>
 
 <!--START_SECTION:waka-->
 <!--END_SECTION:waka-->
-
