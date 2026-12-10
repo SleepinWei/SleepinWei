@@ -14,7 +14,8 @@ I'm a computer science master's student at **Tongji University** (2024–present
 | --- | --- |
 | Browser systems | `C++` · `Chromium` · `Skia` · `CanvasKit` |
 | Graphics | `Metal` · `Vulkan` · `Three.js` |
-| Agents and applications | `Python` · `TypeScript` · `Electron` |
+| Agents | `Python` · `Jev` · `Playwright` |
+| Applications | `TypeScript` · `Electron` |
 
 <h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Featured Projects</h2>
 
