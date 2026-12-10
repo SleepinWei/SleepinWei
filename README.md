@@ -12,12 +12,13 @@
 
 <h3>WebChrome</h3>
 
-<p>WebChrome explores how to make a cloud browser usable by both people and agents. The client draws a live page locally, and agents can observe and operate the remote browser through an SDK.</p>
+<p>WebChrome explores how to build a <strong>high-performance cloud browser</strong> for people and agents. The client draws a live page locally, and agents can observe and operate the remote browser through an SDK.</p>
 <ul>
   <li>Run pages in cloud-hosted Chromium.</li>
   <li>Stream Skia drawing commands and reuse graphics resources for client-side rendering.</li>
   <li>Observe page state and send interactions through the browser SDK.</li>
 </ul>
+<p><sub>Private project</sub></p>
 
 <table role="presentation" width="100%">
   <tr>
