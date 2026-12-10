@@ -6,6 +6,14 @@
 
 <h2>Projects</h2>
 
+<p>
+  <img src="assets/gallery/webchrome.webp" width="100%" alt="WebChrome diagram showing cloud Chromium sending Skia drawing commands and resources to a client that redraws the page locally" />
+</p>
+
+<h3>WebChrome</h3>
+
+<p>Runs Chromium in the cloud and streams Skia drawing commands and reusable resources for local rendering. Its browser SDK lets agents observe and interact with remote sessions.</p>
+
 <table role="presentation" width="100%">
   <tr>
     <td width="50%" valign="top">
