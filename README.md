@@ -4,11 +4,11 @@
 
 <p align="center"><a href="#featured-projects">Featured projects</a> · <a href="#github-stats">GitHub stats</a> · <a href="#contact">Contact</a></p>
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="28" height="20" alt="" /> About Me</h2>
+<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />About Me</h2>
 
 I'm a computer science master's student at **Tongji University** (2024–present). I build browser agents that check their work and graphics systems that simulate how light moves through a scene.
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="28" height="20" alt="" /> Tech Stack</h2>
+<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Tech Stack</h2>
 
 | Area | Tools I use |
 | --- | --- |
@@ -16,7 +16,7 @@ I'm a computer science master's student at **Tongji University** (2024–present
 | Graphics | `Metal` · `Vulkan` · `Three.js` |
 | Agents and applications | `Python` · `TypeScript` · `Electron` |
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="28" height="20" alt="" /> Featured Projects</h2>
+<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Featured Projects</h2>
 
 <h3>WebChrome</h3>
 
@@ -156,7 +156,7 @@ I'm a computer science master's student at **Tongji University** (2024–present
 
 <br clear="all" />
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="28" height="20" alt="" /> GitHub Stats</h2>
+<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />GitHub Stats</h2>
 
 <p>
   <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FSleepinWei&amp;query=%24.public_repos&amp;label=Public%20repos&amp;style=for-the-badge&amp;labelColor=154A46&amp;color=AE4828" alt="Public repositories" /></a>
@@ -164,7 +164,7 @@ I'm a computer science master's student at **Tongji University** (2024–present
   <a href="https://github.com/SleepinWei?tab=followers"><img src="https://img.shields.io/github/followers/SleepinWei?style=for-the-badge&amp;label=Followers&amp;labelColor=154A46&amp;color=AE4828" alt="GitHub followers" /></a>
 </p>
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="28" height="20" alt="" /> Contact</h2>
+<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Contact</h2>
 
 For project questions or collaboration ideas, [open a public issue on my profile repository](https://github.com/SleepinWei/SleepinWei/issues).
 
