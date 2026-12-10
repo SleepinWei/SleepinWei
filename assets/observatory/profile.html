@@ -33,26 +33,8 @@ h2:after{content:"";height:1px;background:var(--rule);flex:1}
 dl{margin-top:8px;font:13px/1.42 var(--mono)}
 dl div{display:grid;grid-template-columns:116px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #dcd3bb}
 dt{font-weight:bold}dd{color:var(--muted)}
-.feature{padding-top:9px}
-.lead{margin-top:11px;padding:15px 16px;display:grid;grid-template-columns:1.12fr .95fr;gap:18px;align-items:center;background:#e6ead7;border:1px solid #9cae97;border-radius:6px}
-h3{font-size:23px;line-height:1.12;letter-spacing:-.045em}
-.lead h3{font-size:29px}
 .stamp{display:inline-block;margin:0 0 5px;padding:2px 5px;border:1px solid #9f9274;border-radius:2px;color:#754e31;font:700 10px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
-.lead p,.project p{margin-top:5px;color:var(--muted);font-size:15px;line-height:1.38}
-figure img{display:block;width:100%;height:auto}
-.lead figure{overflow:hidden;border-radius:2px}
-.project-slice{background:var(--paper);padding:0 30px}
-.project-slice.group{padding-top:16px}
-.group h2{margin-bottom:6px}
-.project{display:grid;grid-template-columns:124px 1fr 24px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #c9c6af;text-decoration:none}
-.project img{width:124px;height:64px;object-fit:cover;display:block;border:1px solid #c1bc9f;border-radius:4px}
-.project h3{font-size:20px}
-.project p{margin-top:3px}
-.arrow{color:var(--orange);font:700 23px/1 var(--mono);text-align:right}
 .stats{padding-top:18px;padding-bottom:10px}
-.metrics{display:flex;align-items:flex-start;background:var(--paper)}
-.metrics a,.metrics img{display:block;width:100%;line-height:0}
-.metrics a:nth-child(1){width:39%}.metrics a:nth-child(2){width:26%}.metrics a:nth-child(3){width:35%}
 .contact{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 30px 21px;color:var(--ink);text-decoration:none;border-bottom:5px solid #ce622f;background:var(--paper)}
 .contact h2{margin-bottom:3px}.contact h2:after{display:none}.contact p{font-size:15px}
 .contact b{white-space:nowrap;font:700 13px/1.3 var(--mono);color:var(--orange)}
@@ -63,22 +45,29 @@ figure img{display:block;width:100%;height:auto}
  h1{font-size:52px}.slats{margin-bottom:6px}.slats i{height:5px;width:12px}
  .subject{margin-top:7px;font-size:12px;max-width:176px}
  nav a{font-size:12px;padding:10px 0;gap:5px}
- .panel,.project-slice{padding-left:15px;padding-right:15px}
+ .panel{padding-left:15px;padding-right:15px}
  .intro{grid-template-columns:1fr;gap:17px;padding-top:17px;padding-bottom:8px}
  h2{font-size:19px}.about p{font-size:15px;margin-top:6px}
  dl{font-size:12px}dl div{grid-template-columns:107px 1fr}
- .lead{grid-template-columns:1fr;gap:10px;padding:13px 12px;margin-top:8px}.lead h3{font-size:25px}
- .lead p,.project p,.contact p{font-size:14px}
- .project{grid-template-columns:60px 1fr 13px;gap:9px;padding:10px 0}
- .project img{width:60px;height:55px}.project h3{font-size:17px}.arrow{font-size:16px}
+ .contact p{font-size:14px}
  .contact{display:block;padding:15px}.contact b{display:block;margin-top:6px}.stats{padding-top:15px}
 }
 
-@media(max-width:600px){
- .project{grid-template-columns:50px minmax(0,1fr) 16px;grid-template-areas:"image title arrow" "description description description";gap:6px 10px}
- .project>div{display:contents}.project img{grid-area:image;width:50px;height:34px}
- .project h3{grid-area:title}.project p{grid-area:description;margin-top:0}.project .arrow{grid-area:arrow}
-}
+
+
+.exhibit{margin:0;background:var(--paper)}
+.project-copy{padding:22px 30px 14px;border-top:1px solid #ccbea0}
+.project-copy h2{margin:0 0 12px}.project-copy h3{font-size:24px;letter-spacing:-.045em}
+.project-copy .stamp{margin:0 0 6px}
+.project-copy p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.45;max-width:82ch}
+.project-entry{display:flex;align-items:center;justify-content:space-between;gap:15px;text-decoration:none}
+.project-entry span{color:var(--orange);font:700 22px/1 var(--mono)}
+.project-art,.project-art a,.project-art img{display:block;margin:0;width:100%}
+.project-art img{height:auto}
+.stats-cards{padding:0;background:var(--paper);text-align:center}
+.stats-cards img{max-width:100%;height:auto;vertical-align:top}
+.reference{padding:10px 30px;background:var(--paper)}
+@media(max-width:600px){.project-copy{padding:16px 15px 12px}.project-copy h3{font-size:21px}.project-copy p{font-size:14px}.reference{padding:8px 15px}}
 </style>
 </head>
 <body><main>
@@ -99,27 +88,180 @@ figure img{display:block;width:100%;height:auto}
 <div><dt>Agents</dt><dd>Python · Jev · Playwright</dd></div>
 <div><dt>Applications</dt><dd>TypeScript · Electron</dd></div>
 </dl></div></section>
-<section id="featured-projects" class="panel feature" data-slice="webchrome" data-alt="Featured projects. WebChrome — Private project. WebChrome is a high-performance cloud browser for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session.">
-<h2>Featured Projects</h2>
-<div class="lead"><div><span class="stamp">Private project</span><h3>WebChrome</h3><p>WebChrome is a <strong>high-performance cloud browser</strong> for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session.</p></div><figure><img src="../gallery/webchrome-schematic.webp" alt="Cloud Chromium sends drawing commands and resources to the local client."></figure></div>
+<section class="exhibit" id="featured-projects">
+<header class="project-copy" data-slice="webchrome" data-alt="Featured Projects. WebChrome — Private project. WebChrome is a high-performance cloud browser for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session."><h2>Featured Projects</h2><span class="stamp">Private project</span><h3>WebChrome</h3><p>WebChrome is a <strong>high-performance cloud browser</strong> for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session.</p></header>
+<figure class="project-art"><a href="../gallery/webchrome-schematic.webp"><img src="../gallery/webchrome-schematic.webp" alt="Cloud Chromium sends Skia drawing commands and cached resources to a local client, which redraws the page."></a></figure>
 </section>
-<div class="project-slice" data-slice="ledgerask" data-alt="LedgerAsk · AaaS — When an invoice covers several contract items, LedgerAsk proposes how to split the amount and flags unmatched lines for follow-up. A reviewer checks the allocations against the source documents before writing the approved matches back to Feishu.">
-<a class="project" href="https://agent.1000flow.com/"><img src="../gallery/ledgerask.webp" alt=""><div><h3>LedgerAsk · AaaS</h3><p>When an invoice covers several contract items, LedgerAsk proposes how to split the amount and flags unmatched lines for follow-up. A reviewer checks the allocations against the source documents before writing the approved matches back to Feishu.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<div class="project-slice" data-slice="scene-renderer" data-alt="Scene Renderer — This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics.">
-<a class="project" href="https://github.com/SleepinWei/Scene-Renderer"><img src="../gallery/scene-renderer.webp" alt=""><div><h3>Scene Renderer</h3><p>This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<div class="project-slice" data-slice="wechatbot" data-alt="WeChatBot — Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents.">
-<a class="project" href="../wechatbot-inbox.webp"><img src="../gallery/wechatbot.webp" alt=""><div><h3>WeChatBot</h3><p>Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<div class="project-slice" data-slice="our-where" data-alt="Our Where — Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision.">
-<a class="project" href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><img src="../gallery/our-where.webp" alt=""><div><h3>Our Where</h3><p>Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<div class="project-slice group" data-slice="jev-longseq" data-alt="Hackathon projects. Jev LongSeq — An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected."><h2>Hackathon projects</h2>
-<a class="project" href="https://github.com/SleepinWei/Jev-LongSeq"><img src="../gallery/jev-longseq.webp" alt=""><div><h3>Jev LongSeq</h3><p>An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<div class="project-slice" data-slice="valleytown" data-alt="ValleyTown — A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships.">
-<a class="project" href="https://sleepinwei.github.io/ValleyTown/"><img src="../gallery/valleytown.webp" alt=""><div><h3>ValleyTown</h3><p>A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
-<section id="github-stats" class="panel stats" data-slice="stats-label" data-alt="GitHub Stats"><h2>GitHub Stats</h2></section>
-<div class="metrics">
-  <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FSleepinWei&amp;query=%24.public_repos&amp;label=Public%20repos&amp;style=for-the-badge&amp;labelColor=EEE2C5&amp;color=24564E" alt="Public repositories" /></a>
-  <a href="https://github.com/SleepinWei?tab=repositories&amp;sort=stargazers"><img src="https://img.shields.io/github/stars/SleepinWei?affiliations=OWNER&amp;style=for-the-badge&amp;label=Stars&amp;labelColor=EEE2C5&amp;color=24564E" alt="Stars on my public repositories" /></a>
-  <a href="https://github.com/SleepinWei?tab=followers"><img src="https://img.shields.io/github/followers/SleepinWei?style=for-the-badge&amp;label=Followers&amp;labelColor=EEE2C5&amp;color=24564E" alt="GitHub followers" /></a>
-</div>
+<section class="exhibit">
+<header class="project-copy" data-slice="1000flow-aaas" data-alt="1000flow AaaS — 1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome."><a class="project-entry" href="https://agent.1000flow.com/"><h3>1000flow AaaS</h3><span aria-hidden="true">↗</span></a><p>1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome.</p></header>
+<figure class="project-art"><a href="gallery/aaas.webp"><img src="gallery/aaas.webp" alt="1000flow trade workflow: trace market sources, review contract and invoice lines, and approve a Feishu write-back."></a></figure>
+</section>
+<section class="exhibit">
+<header class="project-copy" data-slice="scene-renderer" data-alt="Scene Renderer — This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics."><a class="project-entry" href="https://github.com/SleepinWei/Scene-Renderer"><h3>Scene Renderer</h3><span aria-hidden="true">↗</span></a><p>This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics.</p></header>
+<figure class="project-art"><a href="../scene-renderer-cover-v3.jpg"><img src="../scene-renderer-cover-v3.jpg" alt="Scene Renderer gallery of underwater caustics, path-traced rabbit fur, a procedural forest, and a sunlit pool."></a></figure>
+</section>
+<section class="exhibit">
+<header class="project-copy" data-slice="wechatbot" data-alt="WeChatBot — Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents."><a class="project-entry" href="../wechatbot-inbox.webp"><h3>WeChatBot</h3><span aria-hidden="true">↗</span></a><p>Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents.</p></header>
+<figure class="project-art"><a href="gallery/wechatbot.webp"><img src="gallery/wechatbot.webp" alt="Illustrated workflow from document photos in a chat, through OCR field extraction, to local side-by-side review."></a></figure>
+</section>
+<section class="exhibit">
+<header class="project-copy" data-slice="our-where" data-alt="Our Where — Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision."><a class="project-entry" href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><h3>Our Where</h3><span aria-hidden="true">↗</span></a><p>Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision.</p></header>
+<figure class="project-art"><a href="../our-where-preview.jpg"><img src="../our-where-preview.jpg" alt="Our Where app showing a shared trip map and photo clusters on a phone."></a></figure>
+</section>
+<section class="exhibit">
+<header class="project-copy" data-slice="jev-longseq" data-alt="Hackathon projects. Jev LongSeq — An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected."><h2>Hackathon projects</h2><a class="project-entry" href="https://github.com/SleepinWei/Jev-LongSeq"><h3>Jev LongSeq</h3><span aria-hidden="true">↗</span></a><p>An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected.</p></header>
+<figure class="project-art"><a href="gallery/jev-longseq.webp"><img src="gallery/jev-longseq.webp" alt="Illustration of a browser action, reading back the saved result, and replaying the decision trace in Trace Studio."></a></figure>
+</section>
+<section class="exhibit">
+<header class="project-copy" data-slice="valleytown" data-alt="ValleyTown — A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships."><a class="project-entry" href="https://sleepinwei.github.io/ValleyTown/"><h3>ValleyTown</h3><span aria-hidden="true">↗</span></a><p>A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships.</p></header>
+<figure class="project-art"><a href="gallery/valleytown.webp"><img src="gallery/valleytown.webp" alt="ValleyTown’s shared HD-2D town with a resident selected and the simulation controls visible."></a></figure>
+</section>
 <a id="contact" class="contact" data-slice="contact" href="https://github.com/SleepinWei/SleepinWei/issues" data-alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."><div><h2>Contact</h2><p>Project questions and collaboration ideas</p></div><b>Open a GitHub issue ↗</b></a>
+<details class="reference">
+<summary>Text version, project notes and demo links</summary>
+
+<p><strong>OctopusZ · About Me</strong></p>
+
+<p>I'm a computer science master's student at <strong>Tongji University</strong> (2024–present). I build browser agents that verify their actions by reading back changes on a page. In graphics, I use the same scenes to compare real-time rendering with offline path tracing.</p>
+
+<p><strong>Tech Stack</strong></p>
+
+<table><thead><tr><th>Area</th><th>Tools I use</th></tr></thead><tbody><tr><td>Browser systems</td><td><code>C++</code> · <code>Chromium</code> · <code>Skia</code> · <code>CanvasKit</code></td></tr><tr><td>Graphics</td><td><code>Metal</code> · <code>Vulkan</code> · <code>Three.js</code></td></tr><tr><td>Agents</td><td><code>Python</code> · <code>Jev</code> · <code>Playwright</code></td></tr><tr><td>Applications</td><td><code>TypeScript</code> · <code>Electron</code></td></tr></tbody></table>
+<h3>WebChrome</h3>
+
+<p><sub>Private project</sub></p>
+
+<p>WebChrome explores how to build a <strong>high-performance cloud browser</strong> for people and agents. The client draws a live page locally, and agents can observe and operate the remote browser through an SDK.</p>
+
+<details>
+  <summary>Rendering and browser control</summary>
+
+<ul>
+  <li>Run pages in cloud-hosted Chromium.</li>
+  <li>Stream Skia drawing commands and reuse graphics resources for client-side rendering.</li>
+  <li>Observe page state and send interactions through the browser SDK.</li>
+</ul>
+</details>
+
+<h3><a href="https://agent.1000flow.com/">1000flow AaaS</a></h3>
+
+<p>1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome.</p>
+<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">Replay a reviewed trade case</a> · <a href="../ledgerask-aaas-demo.webp">Original demo screenshot</a></p>
+
+<details>
+  <summary>Trade research, document preparation and review</summary>
+
+<ul>
+  <li>Open the cited public sources behind a market research answer to check a product specification or quoted unit.</li>
+  <li>Review fixed clauses, fillable fields and formulas extracted from a completed contract, then reuse the approved template for a clean PDF.</li>
+  <li>Trace a proposed allocation to its contract and invoice lines. A reviewer confirms the write-back to Feishu Base. If the receipt is uncertain, the workbench can read back the destination record for verification.</li>
+  <li>A locally verified shipment workflow generates commercial invoices and packing lists from one approved batch, with PDF and Excel output.</li>
+</ul>
+</details>
+
+<h3><a href="https://github.com/SleepinWei/Scene-Renderer">Scene Renderer</a></h3>
+
+<a href="../scene-renderer-cover-v3.jpg">Full-size project image</a>
+
+<p>Scene Renderer began as a graphics course project at Tongji University and grew into a C++17 testbed for comparing real-time techniques with offline path tracing on the same scenes.</p>
+
+<p><a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Rendering gallery</a> · <a href="../scene-renderer-cover-v3.sources.md">Image credits</a></p>
+
+<details>
+  <summary>Rendering techniques</summary>
+
+<ul>
+  <li>Native Metal and Vulkan backends behind a shared rendering interface.</li>
+  <li>Real-time lighting, procedural landscapes and water, and GPU-driven geometry LOD.</li>
+  <li>Offline CPU and GPU path tracing for effects such as fur, participating media, and caustics.</li>
+</ul>
+</details>
+
+
+
+<h3>WeChatBot</h3>
+
+<a href="../wechatbot-inbox.webp">Full-size project image</a>
+
+<p>Financial documents shared as WeChat photos are easy to lose in chat history and tedious to transcribe. WeChatBot turns those photos into a local inbox for bookkeeping and review.</p>
+
+<p><sub>Synthetic demo</sub></p>
+
+<details>
+  <summary>Document processing</summary>
+
+<ul>
+  <li>Collect document photos from monitored WeChat groups.</li>
+  <li>Extract fields such as document numbers, dates, and amounts with OCR.</li>
+  <li>Filter by document type and check extracted fields alongside the source image.</li>
+</ul>
+</details>
+
+
+
+<h3><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Our Where</a></h3>
+
+<a href="../our-where-preview.jpg">Full-size project image</a>
+
+<p>After a trip, the photos often stay scattered across everyone's camera rolls. Our Where gives friends one map for revisiting the places they went and seeing what each person captured.</p>
+
+<p><a href="https://testflight.apple.com/join/T3RZgGg7">iOS beta</a> · <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android beta</a></p>
+
+<details>
+  <summary>Sharing and privacy</summary>
+
+<ul>
+  <li>Import photos into a private space shared with permitted members.</li>
+  <li>Explore clustered map pins, browse the photo roll, or filter the map by member.</li>
+  <li>Hide photos or reduce location precision on the current device.</li>
+</ul>
+</details>
+
+
+
+<h3>Hackathon projects</h3>
+
+<h4><a href="https://github.com/SleepinWei/Jev-LongSeq">Jev LongSeq</a></h4>
+
+<a href="../jev-longseq-trace.webp">Full-size project image</a>
+
+<p>A multi-step browser task can look complete even when a form submission failed or changed the wrong record. Jev LongSeq explores how an agent can track its progress and verify what actually changed.</p>
+
+<details>
+  <summary>Verification and replay</summary>
+
+<ul>
+  <li>Use an LLM for guidance at key stages while Jev handles successive browser actions.</li>
+  <li>Verify saved changes by reading them back in tasks with explicit success conditions.</li>
+  <li>Inspect live browser state and replay actions and decisions in Trace Studio.</li>
+</ul>
+</details>
+
+
+
+<h4><a href="https://sleepinwei.github.io/ValleyTown/">ValleyTown</a></h4>
+
+<a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png">Full-size project image</a>
+
+<p>ValleyTown uses <strong>Jev</strong> to explore how stories emerge in an HD-2D town when residents remember their encounters and act on those memories.</p>
+
+<p><a href="https://github.com/SleepinWei/ValleyTown">Repository</a></p>
+
+<details>
+  <summary>Resident behavior</summary>
+
+<ul>
+  <li>In model mode, Jev selects residents' next actions and conversational intents from options generated by the simulation.</li>
+  <li>Meet 24 residents with private memories and evolving relationships through conversations, gifts, and invitations.</li>
+  <li>Inspect Jev's choices in the Decision Lab and trace residents' stories back to recorded events.</li>
+</ul>
+</details>
+
+</details>
+<section id="github-stats" class="panel stats" data-slice="stats-label" data-alt="GitHub Stats"><h2>GitHub Stats</h2></section>
+<div class="stats-cards" align="center">
+<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SleepinWei&amp;theme=gruvbox_light" width="100%" align="top" alt="Contribution activity over the past year"></a></div>
+<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=SleepinWei&amp;theme=gruvbox_light" width="400" align="top" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to"></a> <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=SleepinWei&amp;theme=gruvbox_light" width="400" align="top" alt="Most-used repository languages by repository count"></a></div>
+<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://streak-stats.demolab.com/?user=SleepinWei&amp;background=FFF4DF&amp;border=B8AE94&amp;stroke=B8AE94&amp;ring=B9552A&amp;fire=B9552A&amp;currStreakNum=164941&amp;sideNums=164941&amp;currStreakLabel=164941&amp;sideLabels=164941&amp;dates=56675F" width="560" align="top" alt="Total contributions and current and longest contribution streaks"></a></div>
+</div>
 </main></body></html>
