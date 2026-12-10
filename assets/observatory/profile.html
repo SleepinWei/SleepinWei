@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OctopusZ — Browser agents and computer graphics</title>
+<style>
+:root{color-scheme:light;--paper:#fff4df;--ink:#143f3b;--muted:#395955;--orange:#aa4020;--rule:#b6b5a0;--mono:Menlo,Consolas,monospace;--display:"Avenir Next",Futura,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e9e5da;color:var(--ink);font:16px/1.4 var(--display)}
+main{max-width:1000px;margin:auto;background:var(--paper)}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+a{color:inherit}
+.hero{position:relative;isolation:isolate;min-height:276px;padding:43px 34px;display:flex;flex-flow:column;justify-content:center;align-items:flex-start;overflow:hidden}
+.hero:before,.hero:after{position:absolute;inset:0;z-index:-1;content:""}
+.hero:before{background:url("observatory.webp") right center/cover no-repeat}
+.hero:after{background:linear-gradient(90deg,rgba(255,244,223,.98) 0%,rgba(255,244,223,.93) 26%,rgba(255,244,223,.58) 44%,transparent 69%)}
+.slats{display:flex;gap:3px;transform:skewX(-32deg);margin:0 0 10px 7px}
+.slats i{width:17px;height:7px;background:var(--ink)}
+.slats i:nth-child(2){background:#44877e}.slats i:nth-child(3){background:#d7602e}
+h1{font:italic 800 86px/.99 var(--display);letter-spacing:-.075em}
+.subject{font:700 15px/1.4 var(--mono);letter-spacing:-.03em;margin-top:12px;max-width:290px}
+nav{display:flex;background:var(--ink);border:0}
+nav a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;background:var(--ink);color:var(--paper);text-decoration:none;font:700 12px/1.2 var(--mono);letter-spacing:.02em}
+nav a+a{box-shadow:inset 1px 0 #54736a}
+nav a span{color:#f7ab73}
+.panel{padding:22px 30px 0;background-color:var(--paper)}
+.intro{display:grid;grid-template-columns:1fr 1.17fr;gap:27px;padding-bottom:13px}
+h2{display:flex;align-items:center;gap:9px;font:800 19px/1.25 var(--display);letter-spacing:.015em}
+h2:before{content:"";width:13px;height:10px;flex:0 0 13px;transform:skewX(-28deg);background:linear-gradient(90deg,var(--orange) 0 38%,transparent 38% 54%,#34786c 54% 100%)}
+h2:after{content:"";height:1px;background:var(--rule);flex:1}
+.about p{margin-top:11px;font-size:15.5px;line-height:1.45}
+dl{margin-top:8px;font:13px/1.42 var(--mono)}
+dl div{display:grid;grid-template-columns:116px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #dcd3bb}
+dt{font-weight:bold}dd{color:var(--muted)}
+.feature{padding-top:9px}
+.lead{margin-top:11px;padding:15px 16px;display:grid;grid-template-columns:1.12fr .95fr;gap:18px;align-items:center;background:#e6ead7;border:1px solid #9cae97;border-radius:6px}
+h3{font-size:23px;line-height:1.12;letter-spacing:-.045em}
+.lead h3{font-size:29px}
+.stamp{display:inline-block;margin:0 0 5px;padding:2px 5px;border:1px solid #9f9274;border-radius:2px;color:#754e31;font:700 10px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.lead p,.project p{margin-top:5px;color:var(--muted);font-size:15px;line-height:1.38}
+figure img{display:block;width:100%;height:auto}
+.lead figure{overflow:hidden;border-radius:2px}
+.project-slice{background:var(--paper);padding:0 30px}
+.project-slice.group{padding-top:16px}
+.group h2{margin-bottom:6px}
+.project{display:grid;grid-template-columns:124px 1fr 24px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid #c9c6af;text-decoration:none}
+.project img{width:124px;height:64px;object-fit:cover;display:block;border:1px solid #c1bc9f;border-radius:4px}
+.project h3{font-size:20px}
+.project p{margin-top:3px}
+.arrow{color:var(--orange);font:700 23px/1 var(--mono);text-align:right}
+.stats{padding-top:18px;padding-bottom:10px}
+.metrics{display:flex;align-items:flex-start;background:var(--paper)}
+.metrics a,.metrics img{display:block;width:100%;line-height:0}
+.metrics a:nth-child(1){width:39%}.metrics a:nth-child(2){width:26%}.metrics a:nth-child(3){width:35%}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 30px 21px;color:var(--ink);text-decoration:none;border-bottom:5px solid #ce622f;background:var(--paper)}
+.contact h2{margin-bottom:3px}.contact h2:after{display:none}.contact p{font-size:15px}
+.contact b{white-space:nowrap;font:700 13px/1.3 var(--mono);color:var(--orange)}
+@media(max-width:600px){
+ .hero{min-height:205px;justify-content:flex-start;padding:23px 17px}
+ .hero:before{background-position:67% bottom}
+ .hero:after{background:linear-gradient(122deg,rgba(255,244,223,.99) 0%,rgba(255,244,223,.9) 24%,rgba(255,244,223,.52) 43%,transparent 67%)}
+ h1{font-size:52px}.slats{margin-bottom:6px}.slats i{height:5px;width:12px}
+ .subject{margin-top:7px;font-size:12px;max-width:176px}
+ nav a{font-size:12px;padding:10px 0;gap:5px}
+ .panel,.project-slice{padding-left:15px;padding-right:15px}
+ .intro{grid-template-columns:1fr;gap:17px;padding-top:17px;padding-bottom:8px}
+ h2{font-size:19px}.about p{font-size:15px;margin-top:6px}
+ dl{font-size:12px}dl div{grid-template-columns:107px 1fr}
+ .lead{grid-template-columns:1fr;gap:10px;padding:13px 12px;margin-top:8px}.lead h3{font-size:25px}
+ .lead p,.project p,.contact p{font-size:14px}
+ .project{grid-template-columns:60px 1fr 13px;gap:9px;padding:10px 0}
+ .project img{width:60px;height:55px}.project h3{font-size:17px}.arrow{font-size:16px}
+ .contact{display:block;padding:15px}.contact b{display:block;margin-top:6px}.stats{padding-top:15px}
+}
+</style>
+</head>
+<body><main>
+<header class="hero" data-slice="hero" data-alt="OctopusZ — Browser agents and computer graphics. A coastal radio observatory beneath an eclipsed sun.">
+<div class="slats" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>OctopusZ</h1><p class="subject">Browser agents &amp;<br>computer graphics</p>
+</header>
+<nav aria-label="Profile sections">
+<a data-slice="nav-projects" data-alt="Featured projects" href="#featured-projects">Projects <span>↓</span></a>
+<a data-slice="nav-stats" data-alt="GitHub stats" href="#github-stats">Stats <span>↓</span></a>
+<a data-slice="nav-contact" data-alt="Contact" href="#contact">Contact <span>↓</span></a>
+</nav>
+<section class="panel intro" data-slice="intro" data-alt="About me: Computer science master's student at Tongji University, 2024–present. I build browser agents that check their work and graphics systems that simulate light. Tech stack: Browser systems — C++, Chromium, Skia, CanvasKit. Graphics — Metal, Vulkan, Three.js. Agents — Python, Jev, Playwright. Applications — TypeScript, Electron.">
+<div class="about" id="about-me"><h2>About Me</h2><p>I'm a computer science master's student at <strong>Tongji University</strong> (2024–present). I build browser agents that check their work and renderers that simulate how light moves through a scene.</p></div>
+<div id="tech-stack"><h2>Tech Stack</h2><dl>
+<div><dt>Browser systems</dt><dd>C++ · Chromium · Skia · CanvasKit</dd></div>
+<div><dt>Graphics</dt><dd>Metal · Vulkan · Three.js</dd></div>
+<div><dt>Agents</dt><dd>Python · Jev · Playwright</dd></div>
+<div><dt>Applications</dt><dd>TypeScript · Electron</dd></div>
+</dl></div></section>
+<section id="featured-projects" class="panel feature" data-slice="webchrome" data-alt="Featured projects. WebChrome — Private project. A high-performance cloud browser for people and agents. Cloud Chromium sends Skia drawing commands and reusable resources to the local client.">
+<h2>Featured Projects</h2>
+<div class="lead"><div><span class="stamp">Private project</span><h3>WebChrome</h3><p>A <strong>high-performance cloud browser</strong> for people and agents. Chromium streams Skia drawing commands and reusable resources to a client that redraws the page locally.</p></div><figure><img src="../gallery/webchrome-schematic.webp" alt="Cloud Chromium sends drawing commands and resources to the local client."></figure></div>
+</section>
+<div class="project-slice" data-slice="ledgerask" data-alt="LedgerAsk · AaaS — Matches invoice lines to contracts and sends reviewed allocations to Feishu.">
+<a class="project" href="https://agent.1000flow.com/"><img src="../gallery/ledgerask.webp" alt=""><div><h3>LedgerAsk · AaaS</h3><p>Matches invoice lines to contracts and sends reviewed allocations to Feishu.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<div class="project-slice" data-slice="scene-renderer" data-alt="Scene Renderer — A C++17 renderer for comparing real-time Metal and Vulkan with offline path tracing.">
+<a class="project" href="https://github.com/SleepinWei/Scene-Renderer"><img src="../gallery/scene-renderer.webp" alt=""><div><h3>Scene Renderer</h3><p>A C++17 renderer for comparing real-time Metal and Vulkan with offline path tracing.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<div class="project-slice" data-slice="wechatbot" data-alt="WeChatBot — Turns WeChat document photos into a local OCR inbox for review. Synthetic demo.">
+<a class="project" href="../wechatbot-inbox.webp"><img src="../gallery/wechatbot.webp" alt=""><div><h3>WeChatBot</h3><p>Turns WeChat document photos into a local OCR inbox for review. Synthetic demo.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<div class="project-slice" data-slice="our-where" data-alt="Our Where — A shared photo map for revisiting trips and exploring places through friends’ photos.">
+<a class="project" href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><img src="../gallery/our-where.webp" alt=""><div><h3>Our Where</h3><p>A shared photo map for revisiting trips and exploring places through friends’ photos.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<div class="project-slice group" data-slice="jev-longseq" data-alt="Hackathon projects. Jev LongSeq — A browser agent that verifies saved changes and replays its decisions in Trace Studio."><h2>Hackathon projects</h2>
+<a class="project" href="https://github.com/SleepinWei/Jev-LongSeq"><img src="../gallery/jev-longseq.webp" alt=""><div><h3>Jev LongSeq</h3><p>A browser agent that verifies saved changes and replays its decisions in Trace Studio.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<div class="project-slice" data-slice="valleytown" data-alt="ValleyTown — A shared HD-2D town where 24 residents remember encounters and form relationships.">
+<a class="project" href="https://sleepinwei.github.io/ValleyTown/"><img src="../gallery/valleytown.webp" alt=""><div><h3>ValleyTown</h3><p>A shared HD-2D town where 24 residents remember encounters and form relationships.</p></div><span aria-hidden="true" class="arrow">↗</span></a></div>
+<section id="github-stats" class="panel stats" data-slice="stats-label" data-alt="GitHub Stats"><h2>GitHub Stats</h2></section>
+<div class="metrics">
+  <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FSleepinWei&amp;query=%24.public_repos&amp;label=Public%20repos&amp;style=for-the-badge&amp;labelColor=EEE2C5&amp;color=24564E" alt="Public repositories" /></a>
+  <a href="https://github.com/SleepinWei?tab=repositories&amp;sort=stargazers"><img src="https://img.shields.io/github/stars/SleepinWei?affiliations=OWNER&amp;style=for-the-badge&amp;label=Stars&amp;labelColor=EEE2C5&amp;color=24564E" alt="Stars on my public repositories" /></a>
+  <a href="https://github.com/SleepinWei?tab=followers"><img src="https://img.shields.io/github/followers/SleepinWei?style=for-the-badge&amp;label=Followers&amp;labelColor=EEE2C5&amp;color=24564E" alt="GitHub followers" /></a>
+</div>
+<a id="contact" class="contact" data-slice="contact" href="https://github.com/SleepinWei/SleepinWei/issues" data-alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."><div><h2>Contact</h2><p>Project questions and collaboration ideas</p></div><b>Open a GitHub issue ↗</b></a>
+</main></body></html>

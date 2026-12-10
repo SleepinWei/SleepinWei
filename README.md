@@ -1,14 +1,25 @@
-<p>
-  <img src="assets/gallery/retro-terminal-hero.webp" width="100%" alt="SleepinWei — Browser agents and computer graphics. A cream retro terminal shows a wireframe landscape beneath an orange ringed planet." />
-</p>
+<div><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/hero.webp"><img src="assets/observatory/wide/hero.webp" width="100%" align="top" alt="OctopusZ — Browser agents and computer graphics. A coastal radio observatory beneath an eclipsed sun."></picture></div>
+<div><a href="#featured-projects"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/nav-projects.webp"><img src="assets/observatory/wide/nav-projects.webp" width="33%" align="top" alt="Featured projects"></picture></a><a href="#github-stats"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/nav-stats.webp"><img src="assets/observatory/wide/nav-stats.webp" width="34%" align="top" alt="GitHub stats"></picture></a><a href="#contact"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/nav-contact.webp"><img src="assets/observatory/wide/nav-contact.webp" width="33%" align="top" alt="Contact"></picture></a></div>
+<div><a name="about-me" id="about-me"></a><a name="tech-stack" id="tech-stack"></a><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/intro.webp"><img src="assets/observatory/wide/intro.webp" width="100%" align="top" alt="About me: Computer science master&#x27;s student at Tongji University, 2024–present. I build browser agents that check their work and graphics systems that simulate light. Tech stack: Browser systems — C++, Chromium, Skia, CanvasKit. Graphics — Metal, Vulkan, Three.js. Agents — Python, Jev, Playwright. Applications — TypeScript, Electron."></picture></div>
+<div><a name="featured-projects" id="featured-projects"></a><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/webchrome.webp"><img src="assets/observatory/wide/webchrome.webp" width="100%" align="top" alt="Featured projects. WebChrome — Private project. A high-performance cloud browser for people and agents. Cloud Chromium sends Skia drawing commands and reusable resources to the local client."></picture></div>
+<div><a href="https://agent.1000flow.com/"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/ledgerask.webp"><img src="assets/observatory/wide/ledgerask.webp" width="100%" align="top" alt="LedgerAsk · AaaS — Matches invoice lines to contracts and sends reviewed allocations to Feishu."></picture></a></div>
+<div><a href="https://github.com/SleepinWei/Scene-Renderer"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/scene-renderer.webp"><img src="assets/observatory/wide/scene-renderer.webp" width="100%" align="top" alt="Scene Renderer — A C++17 renderer for comparing real-time Metal and Vulkan with offline path tracing."></picture></a></div>
+<div><a href="assets/wechatbot-inbox.webp"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/wechatbot.webp"><img src="assets/observatory/wide/wechatbot.webp" width="100%" align="top" alt="WeChatBot — Turns WeChat document photos into a local OCR inbox for review. Synthetic demo."></picture></a></div>
+<div><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/our-where.webp"><img src="assets/observatory/wide/our-where.webp" width="100%" align="top" alt="Our Where — A shared photo map for revisiting trips and exploring places through friends’ photos."></picture></a></div>
+<div><a href="https://github.com/SleepinWei/Jev-LongSeq"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/jev-longseq.webp"><img src="assets/observatory/wide/jev-longseq.webp" width="100%" align="top" alt="Hackathon projects. Jev LongSeq — A browser agent that verifies saved changes and replays its decisions in Trace Studio."></picture></a></div>
+<div><a href="https://sleepinwei.github.io/ValleyTown/"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/valleytown.webp"><img src="assets/observatory/wide/valleytown.webp" width="100%" align="top" alt="ValleyTown — A shared HD-2D town where 24 residents remember encounters and form relationships."></picture></a></div>
+<div><a name="github-stats" id="github-stats"></a><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/stats-label.webp"><img src="assets/observatory/wide/stats-label.webp" width="100%" align="top" alt="GitHub Stats"></picture></div>
+<div><a href="https://github.com/SleepinWei?tab=repositories"><img width="39%" align="top" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FSleepinWei&amp;query=%24.public_repos&amp;label=Public%20repos&amp;style=for-the-badge&amp;labelColor=EEE2C5&amp;color=24564E" alt="Public repositories" /></a><a href="https://github.com/SleepinWei?tab=repositories&amp;sort=stargazers"><img width="26%" align="top" src="https://img.shields.io/github/stars/SleepinWei?affiliations=OWNER&amp;style=for-the-badge&amp;label=Stars&amp;labelColor=EEE2C5&amp;color=24564E" alt="Stars on my public repositories" /></a><a href="https://github.com/SleepinWei?tab=followers"><img width="35%" align="top" src="https://img.shields.io/github/followers/SleepinWei?style=for-the-badge&amp;label=Followers&amp;labelColor=EEE2C5&amp;color=24564E" alt="GitHub followers" /></a></div>
+<div><a name="contact" id="contact"></a><a href="https://github.com/SleepinWei/SleepinWei/issues"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/contact.webp"><img src="assets/observatory/wide/contact.webp" width="100%" align="top" alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."></picture></a></div>
 
-<p align="center"><a href="#featured-projects">Featured projects</a> · <a href="#github-stats">GitHub stats</a> · <a href="#contact">Contact</a></p>
+<details>
+<summary>Text version, project notes and demo links</summary>
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />About Me</h2>
+<p><strong>OctopusZ · About Me</strong></p>
 
 I'm a computer science master's student at **Tongji University** (2024–present). I build browser agents that check their work and graphics systems that simulate how light moves through a scene.
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Tech Stack</h2>
+<p><strong>Tech Stack</strong></p>
 
 | Area | Tools I use |
 | --- | --- |
@@ -17,15 +28,11 @@ I'm a computer science master's student at **Tongji University** (2024–present
 | Agents | `Python` · `Jev` · `Playwright` |
 | Applications | `TypeScript` · `Electron` |
 
-<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Featured Projects</h2>
-
 <h3>WebChrome</h3>
 
 <p><sub>Private project</sub></p>
 
 <p>WebChrome explores how to build a <strong>high-performance cloud browser</strong> for people and agents. The client draws a live page locally, and agents can observe and operate the remote browser through an SDK.</p>
-
-<p><img src="assets/gallery/webchrome-schematic.webp" width="100%" alt="Cloud Chromium sends Skia drawing commands and reusable resources to a local client, which draws the same page." /></p>
 
 <details>
   <summary>Rendering and browser control</summary>
@@ -39,7 +46,7 @@ I'm a computer science master's student at **Tongji University** (2024–present
 
 <h3><a href="https://agent.1000flow.com/">LedgerAsk · AaaS</a></h3>
 
-<a href="assets/ledgerask-aaas-demo.webp"><img src="assets/gallery/ledgerask.webp" align="right" width="28%" alt="LedgerAsk contract-to-invoice matching and Feishu review panel" /></a>
+<a href="assets/ledgerask-aaas-demo.webp">Full-size project image</a>
 
 <p>Reconciling invoices against contracts gets tedious when one line item spans multiple records. LedgerAsk helps teams work through those matches without losing track of exceptions.</p>
 
@@ -55,11 +62,11 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
+
 
 <h3><a href="https://github.com/SleepinWei/Scene-Renderer">Scene Renderer</a></h3>
 
-<a href="assets/scene-renderer-cover-v3.jpg"><img src="assets/gallery/scene-renderer.webp" align="right" width="28%" alt="Scene Renderer montage of underwater light, path-traced fur, a procedural forest, and pool caustics" /></a>
+<a href="assets/scene-renderer-cover-v3.jpg">Full-size project image</a>
 
 <p>Scene Renderer began as a graphics course project at Tongji University and grew into a C++17 testbed for comparing real-time techniques with offline path tracing on the same scenes.</p>
 
@@ -75,11 +82,11 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
+
 
 <h3>WeChatBot</h3>
 
-<a href="assets/wechatbot-inbox.webp"><img src="assets/gallery/wechatbot.webp" align="right" width="28%" alt="WeChatBot inbox with three synthetic documents and a flagged review item" /></a>
+<a href="assets/wechatbot-inbox.webp">Full-size project image</a>
 
 <p>Financial documents shared as WeChat photos are easy to lose in chat history and tedious to transcribe. WeChatBot turns those photos into a local inbox for bookkeeping and review.</p>
 
@@ -95,11 +102,11 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
+
 
 <h3><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Our Where</a></h3>
 
-<a href="assets/our-where-preview.jpg"><img src="assets/gallery/our-where.webp" align="right" width="28%" alt="Our Where iOS app showing a Shanghai map with clusters of sample photos" /></a>
+<a href="assets/our-where-preview.jpg">Full-size project image</a>
 
 <p>After a trip, the photos often stay scattered across everyone's camera rolls. Our Where gives friends one map for revisiting the places they went and seeing what each person captured.</p>
 
@@ -115,13 +122,13 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
+
 
 <h3>Hackathon projects</h3>
 
 <h4><a href="https://github.com/SleepinWei/Jev-LongSeq">Jev LongSeq</a></h4>
 
-<a href="assets/jev-longseq-trace.webp"><img src="assets/gallery/jev-longseq.webp" align="right" width="28%" alt="Trace Studio replaying a rule-based catalog demo with an execution timeline and decision inspector" /></a>
+<a href="assets/jev-longseq-trace.webp">Full-size project image</a>
 
 <p>A multi-step browser task can look complete even when a form submission failed or changed the wrong record. Jev LongSeq explores how an agent can track its progress and verify what actually changed.</p>
 
@@ -135,11 +142,11 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
+
 
 <h4><a href="https://sleepinwei.github.io/ValleyTown/">ValleyTown</a></h4>
 
-<a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png"><img src="assets/gallery/valleytown.webp" align="right" width="28%" alt="ValleyTown showing the shared HD-2D town and its resident panel" /></a>
+<a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png">Full-size project image</a>
 
 <p>ValleyTown uses <strong>Jev</strong> to explore how stories emerge in an HD-2D town when residents remember their encounters and act on those memories.</p>
 
@@ -155,19 +162,7 @@ I'm a computer science master's student at **Tongji University** (2024–present
 </ul>
 </details>
 
-<br clear="all" />
-
-<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />GitHub Stats</h2>
-
-<p>
-  <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Fusers%2FSleepinWei&amp;query=%24.public_repos&amp;label=Public%20repos&amp;style=for-the-badge&amp;labelColor=154A46&amp;color=AE4828" alt="Public repositories" /></a>
-  <a href="https://github.com/SleepinWei?tab=repositories&amp;sort=stargazers"><img src="https://img.shields.io/github/stars/SleepinWei?affiliations=OWNER&amp;style=for-the-badge&amp;label=Stars&amp;labelColor=154A46&amp;color=AE4828" alt="Stars on my public repositories" /></a>
-  <a href="https://github.com/SleepinWei?tab=followers"><img src="https://img.shields.io/github/followers/SleepinWei?style=for-the-badge&amp;label=Followers&amp;labelColor=154A46&amp;color=AE4828" alt="GitHub followers" /></a>
-</p>
-
-<h2><img src="assets/gallery/terminal-prompt.png" width="35" height="20" alt="" />Contact</h2>
-
-For project questions or collaboration ideas, [open a public issue on my profile repository](https://github.com/SleepinWei/SleepinWei/issues).
+</details>
 
 <!--START_SECTION:waka-->
 <!--END_SECTION:waka-->
