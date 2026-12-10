@@ -17,151 +17,93 @@
 <div><a href="assets/observatory/gallery/valleytown.webp"><img src="assets/observatory/gallery/valleytown.webp" width="100%" align="top" alt="ValleyTown’s shared HD-2D town with a resident selected and the simulation controls visible."></a></div>
 <div><a name="contact" id="contact"></a><a href="https://github.com/SleepinWei/SleepinWei/issues"><picture><source media="(max-width: 590px), (min-width: 768px) and (max-width: 1000px)" srcset="assets/observatory/phone/contact.webp"><img src="assets/observatory/wide/contact.webp" width="100%" align="top" alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."></picture></a></div>
 
+<div><a name="project-notes" id="project-notes"></a></div>
 <details>
-<summary>Text version, project notes and demo links</summary>
+<summary><picture><img src="assets/observatory/notebook.png" width="38" height="38" align="center" alt=""></picture> &nbsp;<strong>Project notes &amp; demos</strong></summary>
 
-<p><strong>OctopusZ · About Me</strong></p>
+<blockquote>
+<p><strong>Jump to</strong><br>
+<a href="#notes-webchrome">WebChrome</a>&nbsp;· <a href="#notes-1000flow-aaas">1000flow&nbsp;AaaS</a>&nbsp;· <a href="#notes-scene-renderer">Scene&nbsp;Renderer</a>&nbsp;· <a href="#notes-wechatbot">WeChatBot</a>&nbsp;· <a href="#notes-our-where">Our&nbsp;Where</a>&nbsp;· <a href="#notes-jev-longseq">Jev&nbsp;LongSeq</a>&nbsp;· <a href="#notes-valleytown">ValleyTown</a>&nbsp;· <a href="#notes-profile-and-tools">Profile&nbsp;&amp;&nbsp;tools</a></p>
+</blockquote>
 
-I'm a computer science master's student at **Tongji University** (2024–present). I build browser agents that verify their actions by reading back changes on a page. In graphics, I use the same scenes to compare real-time rendering with offline path tracing.
+<h2><a name="notes-featured-work" id="notes-featured-work"></a>Featured work</h2>
 
-<p><strong>Tech Stack</strong></p>
+<h3><a name="notes-webchrome" id="notes-webchrome"></a>WebChrome</h3>
 
-| Area | Tools I use |
-| --- | --- |
-| Browser systems | `C++` · `Chromium` · `Skia` · `CanvasKit` |
-| Graphics | `Metal` · `Vulkan` · `Three.js` |
-| Agents | `Python` · `Jev` · `Playwright` |
-| Applications | `TypeScript` · `Electron` |
-
-<h3>WebChrome</h3>
-
-<p><sub>Private project</sub></p>
-
-<p>WebChrome explores how to build a <strong>high-performance cloud browser</strong> for people and agents. The client draws a live page locally, and agents can observe and operate the remote browser through an SDK.</p>
-
-<details>
-  <summary>Rendering and browser control</summary>
-
+<p><strong>Private project.</strong> A high-performance cloud browser for people and agents. Chromium runs the page in the cloud while the client redraws it at the local display resolution.</p>
 <ul>
-  <li>Run pages in cloud-hosted Chromium.</li>
-  <li>Stream Skia drawing commands and reuse graphics resources for client-side rendering.</li>
-  <li>Observe page state and send interactions through the browser SDK.</li>
+  <li><strong>Rendering.</strong> The client receives Skia drawing commands and reuses cached fonts and images across frames.</li>
+  <li><strong>Browser control.</strong> An agent can use the SDK to observe the page and interact with the same browser session.</li>
 </ul>
-</details>
+<p><a href="assets/gallery/webchrome-schematic.webp">View&nbsp;the&nbsp;rendering&nbsp;diagram</a></p>
 
-<h3><a href="https://agent.1000flow.com/">1000flow AaaS</a></h3>
+<h3><a name="notes-1000flow-aaas" id="notes-1000flow-aaas"></a>1000flow AaaS</h3>
 
-<p>1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome.</p>
-<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">Replay a reviewed trade case</a> · <a href="assets/ledgerask-aaas-demo.webp">Original demo screenshot</a></p>
-
-<details>
-  <summary>Trade research, document preparation and review</summary>
-
+<p>A cross-border trade workbench for researching markets, preparing contracts and matching invoice lines to contract lines.</p>
 <ul>
-  <li>Open the cited public sources behind a market research answer to check a product specification or quoted unit.</li>
-  <li>Review fixed clauses, fillable fields and formulas extracted from a completed contract, then reuse the approved template for a clean PDF.</li>
-  <li>Trace a proposed allocation to its contract and invoice lines. A reviewer confirms the write-back to Feishu Base. If the receipt is uncertain, the workbench can read back the destination record for verification.</li>
-  <li>A locally verified shipment workflow generates commercial invoices and packing lists from one approved batch, with PDF and Excel output.</li>
+  <li><strong>Market research.</strong> Follow a citation to check a product specification or quoted unit.</li>
+  <li><strong>Contract templates.</strong> Review the clauses, fields and formulas in a completed contract, then reuse the template to generate a PDF.</li>
+  <li><strong>Invoice review.</strong> Approve allocations before writing them to Feishu Base. Unmatched amounts become follow-ups. A receipt and a read-back check help verify the write.</li>
+  <li><strong>Shipment documents.</strong> A locally verified workflow produces a commercial invoice and packing list from the same approved batch, in PDF and Excel.</li>
 </ul>
-</details>
+<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">Replay&nbsp;a&nbsp;reviewed&nbsp;trade&nbsp;case</a>&nbsp;· <a href="https://agent.1000flow.com/">Open&nbsp;the&nbsp;workbench</a>&nbsp;· <a href="assets/ledgerask-aaas-demo.webp">View&nbsp;the&nbsp;review&nbsp;screen</a></p>
 
-<h3><a href="https://github.com/SleepinWei/Scene-Renderer">Scene Renderer</a></h3>
+<h3><a name="notes-scene-renderer" id="notes-scene-renderer"></a>Scene Renderer</h3>
 
-<a href="assets/scene-renderer-cover-v3.jpg">Full-size project image</a>
-
-<p>Scene Renderer began as a graphics course project at Tongji University and grew into a C++17 testbed for comparing real-time techniques with offline path tracing on the same scenes.</p>
-
-<p><a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Rendering gallery</a> · <a href="assets/scene-renderer-cover-v3.sources.md">Image credits</a></p>
-
-<details>
-  <summary>Rendering techniques</summary>
-
+<p>A C++17 graphics testbed I started as a course project at Tongji University. It renders the same scenes in real time and with offline path tracing so the results can be compared directly.</p>
 <ul>
-  <li>Native Metal and Vulkan backends behind a shared rendering interface.</li>
-  <li>Real-time lighting, procedural landscapes and water, and GPU-driven geometry LOD.</li>
-  <li>Offline CPU and GPU path tracing for effects such as fur, participating media, and caustics.</li>
+  <li><strong>Real time.</strong> Metal and Vulkan share a rendering interface for lighting, procedural terrain, water and GPU-driven geometry LOD.</li>
+  <li><strong>Offline.</strong> CPU and GPU path tracers render fur, participating media and the caustics at the bottom of a pool.</li>
 </ul>
-</details>
+<p><a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Browse&nbsp;the&nbsp;rendering&nbsp;gallery</a>&nbsp;· <a href="https://github.com/SleepinWei/Scene-Renderer">Source&nbsp;code</a>&nbsp;· <a href="assets/scene-renderer-cover-v3.jpg">Full-size&nbsp;render</a>&nbsp;· <a href="assets/scene-renderer-cover-v3.sources.md">Image&nbsp;credits</a></p>
 
+<h3><a name="notes-wechatbot" id="notes-wechatbot"></a>WeChatBot</h3>
 
-
-<h3>WeChatBot</h3>
-
-<a href="assets/wechatbot-inbox.webp">Full-size project image</a>
-
-<p>Financial documents shared as WeChat photos are easy to lose in chat history and tedious to transcribe. WeChatBot turns those photos into a local inbox for bookkeeping and review.</p>
-
-<p><sub>Synthetic demo</sub></p>
-
-<details>
-  <summary>Document processing</summary>
-
+<p>Turns financial documents shared as photos in WeChat groups into a local inbox for bookkeeping.</p>
 <ul>
-  <li>Collect document photos from monitored WeChat groups.</li>
-  <li>Extract fields such as document numbers, dates, and amounts with OCR.</li>
-  <li>Filter by document type and check extracted fields alongside the source image.</li>
+  <li><strong>Capture.</strong> OCR extracts document numbers, dates and amounts from incoming photos.</li>
+  <li><strong>Review.</strong> Filter the inbox by document type and compare the extracted fields with the original photo. The demo uses synthetic documents.</li>
 </ul>
-</details>
+<p><a href="assets/wechatbot-inbox.webp">View&nbsp;the&nbsp;OCR&nbsp;inbox</a></p>
 
+<h3><a name="notes-our-where" id="notes-our-where"></a>Our Where</h3>
 
-
-<h3><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Our Where</a></h3>
-
-<a href="assets/our-where-preview.jpg">Full-size project image</a>
-
-<p>After a trip, the photos often stay scattered across everyone's camera rolls. Our Where gives friends one map for revisiting the places they went and seeing what each person captured.</p>
-
-<p><a href="https://testflight.apple.com/join/T3RZgGg7">iOS beta</a> · <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android beta</a></p>
-
-<details>
-  <summary>Sharing and privacy</summary>
-
+<p>A private shared map that brings friends’ trip photos together. Open a cluster of pins to revisit a place, browse the photo roll or filter by the friend who took the picture.</p>
 <ul>
-  <li>Import photos into a private space shared with permitted members.</li>
-  <li>Explore clustered map pins, browse the photo roll, or filter the map by member.</li>
-  <li>Hide photos or reduce location precision on the current device.</li>
+  <li><strong>Sharing.</strong> Members import photos into a space shared with the people they choose.</li>
+  <li><strong>Privacy.</strong> Members can hide photos or reduce location precision on their own device.</li>
 </ul>
-</details>
+<p><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Explore&nbsp;the&nbsp;photo&nbsp;map</a>&nbsp;· <a href="https://testflight.apple.com/join/T3RZgGg7">iOS&nbsp;beta</a>&nbsp;· <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android&nbsp;beta</a>&nbsp;· <a href="assets/our-where-preview.jpg">App&nbsp;preview</a></p>
 
+<h2><a name="notes-hackathon-projects" id="notes-hackathon-projects"></a>Hackathon projects</h2>
 
+<h3><a name="notes-jev-longseq" id="notes-jev-longseq"></a>Jev LongSeq</h3>
 
-<h3>Hackathon projects</h3>
-
-<h4><a href="https://github.com/SleepinWei/Jev-LongSeq">Jev LongSeq</a></h4>
-
-<a href="assets/jev-longseq-trace.webp">Full-size project image</a>
-
-<p>A multi-step browser task can look complete even when a form submission failed or changed the wrong record. Jev LongSeq explores how an agent can track its progress and verify what actually changed.</p>
-
-<details>
-  <summary>Verification and replay</summary>
-
+<p>A browser agent that checks whether a multi-step task actually changed the intended record.</p>
 <ul>
-  <li>Use an LLM for guidance at key stages while Jev handles successive browser actions.</li>
-  <li>Verify saved changes by reading them back in tasks with explicit success conditions.</li>
-  <li>Inspect live browser state and replay actions and decisions in Trace Studio.</li>
+  <li><strong>Execution.</strong> An LLM provides guidance at key stages. Jev handles the browser actions between them and reads back saved changes for tasks with an explicit success condition.</li>
+  <li><strong>Replay.</strong> Trace Studio shows browser state alongside the sequence of actions and decisions so a failed step can be inspected.</li>
 </ul>
-</details>
+<p><a href="assets/jev-longseq-trace.webp">View&nbsp;the&nbsp;Trace&nbsp;Studio&nbsp;screen</a>&nbsp;· <a href="https://github.com/SleepinWei/Jev-LongSeq">Source&nbsp;code</a></p>
 
+<h3><a name="notes-valleytown" id="notes-valleytown"></a>ValleyTown</h3>
 
-
-<h4><a href="https://sleepinwei.github.io/ValleyTown/">ValleyTown</a></h4>
-
-<a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png">Full-size project image</a>
-
-<p>ValleyTown uses <strong>Jev</strong> to explore how stories emerge in an HD-2D town when residents remember their encounters and act on those memories.</p>
-
-<p><a href="https://github.com/SleepinWei/ValleyTown">Repository</a></p>
-
-<details>
-  <summary>Resident behavior</summary>
-
+<p>An HD-2D town where 24 residents remember conversations, gifts and invitations. Those memories shape whom they approach and how their relationships develop.</p>
 <ul>
-  <li>In model mode, Jev selects residents' next actions and conversational intents from options generated by the simulation.</li>
-  <li>Meet 24 residents with private memories and evolving relationships through conversations, gifts, and invitations.</li>
-  <li>Inspect Jev's choices in the Decision Lab and trace residents' stories back to recorded events.</li>
+  <li><strong>Simulation.</strong> In model mode, Jev chooses each resident’s next action or conversation from the options available in the town.</li>
+  <li><strong>Decision Lab.</strong> Inspect a resident’s choice and trace it back to the encounters recorded in their history.</li>
 </ul>
-</details>
+<p><a href="https://sleepinwei.github.io/ValleyTown/">Visit&nbsp;the&nbsp;town</a>&nbsp;· <a href="https://github.com/SleepinWei/ValleyTown">Source&nbsp;code</a>&nbsp;· <a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png">Town&nbsp;preview</a></p>
+
+<h2><a name="notes-profile-and-tools" id="notes-profile-and-tools"></a>Profile and tools</h2>
+
+<p>I’m OctopusZ, a computer science master’s student at <strong>Tongji University</strong> (2024–present). I build browser agents that verify their actions by reading back changes on a page. In graphics, I compare real-time rendering with offline path tracing on the same scenes.</p>
+<ul>
+  <li><strong>Browser systems</strong> — C++, Chromium, Skia, CanvasKit</li>
+  <li><strong>Graphics</strong> — Metal, Vulkan, Three.js</li>
+  <li><strong>Agents</strong> — Python, Jev, Playwright</li>
+  <li><strong>Applications</strong> — TypeScript, Electron</li>
+</ul>
 
 </details>
 
