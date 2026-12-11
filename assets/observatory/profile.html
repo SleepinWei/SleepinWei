@@ -8,7 +8,7 @@
 :root{color-scheme:light;--paper:#fff4df;--ink:#143f3b;--muted:#395955;--orange:#aa4020;--rule:#b6b5a0;--mono:Menlo,Consolas,monospace;--display:"Avenir Next",Futura,system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:#e9e5da;color:var(--ink);font:16px/1.4 var(--display)}
-main{max-width:1000px;margin:auto;background:var(--paper)}
+main{max-width:840px;margin:auto;background:var(--paper)}
 h1,h2,h3,p,dl,dd,figure{margin:0}
 a{color:inherit}
 .hero{position:relative;isolation:isolate;min-height:276px;padding:43px 34px;display:flex;flex-flow:column;justify-content:center;align-items:flex-start;overflow:hidden}
@@ -20,7 +20,7 @@ a{color:inherit}
 .slats i:nth-child(2){background:#44877e}.slats i:nth-child(3){background:#d7602e}
 h1{font:italic 800 86px/.99 var(--display);letter-spacing:-.075em}
 .subject{font:700 15px/1.4 var(--mono);letter-spacing:-.03em;margin-top:12px;max-width:290px}
-nav{display:flex;background:var(--ink);border:0}
+nav{display:grid;grid-template-columns:33fr 34fr 33fr;background:var(--ink);border:0}
 nav a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 0;background:var(--ink);color:var(--paper);text-decoration:none;font:700 12px/1.2 var(--mono);letter-spacing:.02em}
 nav a+a{box-shadow:inset 1px 0 #54736a}
 nav a span{color:#f7ab73}
@@ -33,8 +33,6 @@ h2:after{content:"";height:1px;background:var(--rule);flex:1}
 dl{margin-top:8px;font:13px/1.42 var(--mono)}
 dl div{display:grid;grid-template-columns:116px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #dcd3bb}
 dt{font-weight:bold}dd{color:var(--muted)}
-.stamp{display:inline-block;margin:0 0 5px;padding:2px 5px;border:1px solid #9f9274;border-radius:2px;color:#754e31;font:700 10px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
-.stats{padding-top:18px;padding-bottom:10px}
 .contact{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 30px 21px;color:var(--ink);text-decoration:none;border-bottom:5px solid #ce622f;background:var(--paper)}
 .contact h2{margin-bottom:3px}.contact h2:after{display:none}.contact p{font-size:15px}
 .contact b{white-space:nowrap;font:700 13px/1.3 var(--mono);color:var(--orange)}
@@ -50,22 +48,9 @@ dt{font-weight:bold}dd{color:var(--muted)}
  h2{font-size:19px}.about p{font-size:15px;margin-top:6px}
  dl{font-size:12px}dl div{grid-template-columns:107px 1fr}
  .contact p{font-size:14px}
- .contact{display:block;padding:15px}.contact b{display:block;margin-top:6px}.stats{padding-top:15px}
+ .contact{display:block;padding:15px}.contact b{display:block;margin-top:6px}
 }
 
-
-
-.exhibit{margin:0;background:var(--paper)}
-.project-copy{padding:22px 30px 14px;border-top:1px solid #ccbea0}
-.project-copy h2{margin:0 0 12px}.project-copy h3{font-size:24px;letter-spacing:-.045em}
-.project-copy .stamp{margin:0 0 6px}
-.project-copy p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.45;max-width:82ch}
-.project-entry{display:flex;align-items:center;justify-content:space-between;gap:15px;text-decoration:none}
-.project-entry span{color:var(--orange);font:700 22px/1 var(--mono)}
-.project-art,.project-art a,.project-art img{display:block;margin:0;width:100%}
-.project-art img{height:auto}
-.stats-cards{padding:0;background:var(--paper);text-align:center}
-.stats-cards img{max-width:100%;height:auto;vertical-align:top}
 .reference{padding:8px 30px 12px;background:var(--paper);font:16px/1.55 var(--display)}
 .reference summary{cursor:pointer;padding:4px 0;font-size:17px;color:var(--ink)}
 .reference summary img{vertical-align:middle}
@@ -76,12 +61,77 @@ dt{font-weight:bold}dd{color:var(--muted)}
 .reference a{color:#075d59;text-underline-offset:.15em}
 .reference h2{margin:30px 0 16px}
 .reference h3{margin:25px 0 8px;font-size:21px;line-height:1.35}
-@media(max-width:600px){.project-copy{padding:16px 15px 12px}.project-copy h3{font-size:21px}.project-copy p{font-size:14px}.reference{padding:8px 15px}}
+@media(max-width:600px){.reference{padding:8px 15px}}
 .collaborator{display:flex;align-items:center;gap:9px;padding:1px 30px 18px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:15px;line-height:22px}
 .credit-star{width:16px;height:16px;flex:none;background:var(--orange);clip-path:polygon(50% 0,61% 34%,98% 36%,69% 58%,79% 94%,50% 73%,20% 94%,30% 58%,2% 36%,39% 34%)}
 .credit-handle{color:#24655c;font:600 14px/1.5 var(--mono);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#82a397}
 .credit-arrow{margin-left:-5px;color:var(--orange);font:700 16px/1 var(--mono)}
 @media(max-width:600px){.collaborator{gap:7px;padding:7px 15px 16px;font-size:14px}.credit-handle{font-size:13px}}
+
+/* At GitHub's maximum profile width, one CSS pixel is approximately one screen pixel. */
+nav a{font-size:14px;padding:12px 0}
+nav a+a{box-shadow:inset 2px 0 #476a60}
+.intro{padding-top:19px;padding-bottom:10px}
+.about p{font-size:16px;margin-top:8px}
+dl div{grid-template-columns:95px 1fr}
+.collaborator{padding-bottom:16px}
+.sources{display:grid;grid-template-columns:37fr 33fr 30fr}
+.sources a{background:#e5eddb;color:#194d46;text-decoration:none;
+ display:flex;align-items:center;justify-content:center;gap:10px;height:52px;
+ border-block:1px solid #b7c7b4;font:650 16px/1 var(--display)}
+.sources a+a{box-shadow:inset 1px 0 #afc4af}
+.sources svg{width:18px;height:18px}
+.sources b,.action{color:var(--orange);font:700 14px/1.4 var(--mono)}
+.project,.demo{background:var(--paper);display:block;text-decoration:none;border-top:1px solid #c9bda3}
+h3{font-weight:700;font-size:26px;letter-spacing:-.045em;line-height:1.25}
+.project{padding:22px 30px 18px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kicker{display:flex;align-items:center;gap:9px;color:#266458;letter-spacing:.04em;
+ font:700 12px/1.35 var(--mono);text-transform:uppercase}
+.kicker:after{content:"";height:1px;background:#c6c4a9;flex:1}
+.project .line{margin-top:8px}
+.project p,.demo p{color:#274f48;margin-top:7px;font-size:16.5px;line-height:1.45}
+.action{flex:none}
+.art,.art img{display:block;width:100%}
+.group{padding:23px 30px 15px;background:var(--paper);border-top:2px solid #d06f43}
+.demo{display:grid;align-items:center;grid-template-columns:2fr 3fr;gap:26px;padding:24px 30px}
+.demo h3{margin-top:8px}
+.demo p{margin:8px 0 14px}
+.demo img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #beb699,0 4px 10px #68461612}
+.contact{border-top:1px solid #c9bda3}
+@media(max-width:600px){
+ nav a{padding:13px 0;font-size:14px}
+ .intro{padding:15px 15px 9px;gap:14px}
+ dl{font-size:13px}
+ dl div{grid-template-columns:87px 1fr}
+ .sources a{height:50px;gap:4px;font-size:14px;letter-spacing:-.03em}
+ .sources svg{display:none}
+ .sources b{font-size:13px}
+ .project{padding:17px 15px 14px}
+ h3{font-size:22px}
+ .action{font-size:13px}
+ .kicker{font-size:12px}
+ .project p,.demo p{font-size:16px;line-height:1.45}
+ .group{padding:18px 15px 11px}
+ .demo{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding:18px 15px}
+ .demo p{margin:6px 0 8px}
+}
+.previews{grid-template-columns:1fr 1fr}
+.previews a{height:44px;font-size:14px}
+@media(min-width:601px) and (max-width:720px){
+ .intro{grid-template-columns:1fr 1fr;gap:20px}
+ .panel,.project,.demo,.group,.contact,.collaborator{padding-inline:20px}
+ .about p{font-size:15px}
+ dl div{grid-template-columns:76px 1fr;font-size:13px}
+ .demo{grid-template-columns:1fr 1.25fr;gap:14px}
+ .demo p{font-size:15.5px}
+ .sources a{gap:6px}
+ .collaborator{padding-top:6px}
+}
+@media(max-width:600px){
+ .previews a{font-size:13px}
+}
+.reference img{max-width:100%}
 </style>
 </head>
 <body><main>
@@ -89,63 +139,70 @@ dt{font-weight:bold}dd{color:var(--muted)}
 <div class="slats" aria-hidden="true"><i></i><i></i><i></i></div>
 <h1>OctopusZ</h1><p class="subject">Browser agents &amp;<br>computer graphics</p>
 </header>
-<nav aria-label="Profile sections">
+<nav aria-label="Profile sections" data-row>
 <a data-slice="nav-projects" data-alt="Featured projects" href="#featured-projects">Projects <span>↓</span></a>
-<a data-slice="nav-stats" data-alt="GitHub stats" href="#github-stats">Stats <span>↓</span></a>
+<a data-slice="nav-demos" data-alt="Live demos" href="#demos">Demos <span>↓</span></a>
 <a data-slice="nav-contact" data-alt="Contact" href="#contact">Contact <span>↓</span></a>
 </nav>
-<section aria-label="About OctopusZ">
-<div class="panel intro" data-slice="intro" data-alt="About Me. I&#x27;m a computer science master&#x27;s student at Tongji University (2024–present). I build browser agents that verify their actions by reading back changes on a page. In graphics, I use the same scenes to compare real-time rendering with offline path tracing. Tech stack: Browser systems — C++, Chromium, Skia, CanvasKit. Graphics — Metal, Vulkan, Three.js. Agents — Python, Jev, Playwright. Applications — TypeScript, Electron.">
-<div class="about" id="about-me"><h2>About Me</h2><p>I'm a computer science master's student at <strong>Tongji University</strong> (2024–present). I build browser agents that verify their actions by reading back changes on a page. In graphics, I use the same scenes to compare real-time rendering with offline path tracing.</p></div>
+<section aria-label="About OctopusZ" id="about">
+<div class="panel intro" data-slice="intro" data-alt="About Me. I’m a CS master’s student at Tongji University. My browser agents read back saved changes to check their work. In graphics, I compare real-time rendering and path tracing on the same scenes. Tech stack: Browser systems — C++, Chromium, Skia, CanvasKit. Graphics — Metal, Vulkan, Three.js. Agents — Python, Jev, Playwright. Applications — TypeScript, Electron.">
+<div class="about" id="about-me"><h2>About Me</h2><p>I’m a CS master’s student at <strong>Tongji University</strong>. My browser agents read back saved changes to check their work. In graphics, I compare real-time rendering and path tracing on the same scenes.</p></div>
 <div id="tech-stack"><h2>Tech Stack</h2><dl>
-<div><dt>Browser systems</dt><dd>C++ · Chromium · Skia · CanvasKit</dd></div>
+<div><dt>Browsers</dt><dd>C++ · Chromium · Skia · CanvasKit</dd></div>
 <div><dt>Graphics</dt><dd>Metal · Vulkan · Three.js</dd></div>
 <div><dt>Agents</dt><dd>Python · Jev · Playwright</dd></div>
-<div><dt>Applications</dt><dd>TypeScript · Electron</dd></div>
+<div><dt>Apps</dt><dd>TypeScript · Electron</dd></div>
 </dl></div></div>
 <a class="collaborator" data-slice="collaborator" data-alt="Best collaborator · @yiqin-CodeWizard" href="https://github.com/yiqin-CodeWizard" title="YiqinCodeWizard">
 <span class="credit-star" aria-hidden="true"></span><strong>Best collaborator</strong>
 <span class="credit-handle">@yiqin-CodeWizard</span><span class="credit-arrow" aria-hidden="true">↗</span>
 </a>
 </section>
-<section class="exhibit" id="featured-projects">
-<header class="project-copy" data-slice="webchrome" data-alt="Featured Projects. WebChrome — Private project. WebChrome is a high-performance cloud browser for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session."><h2>Featured Projects</h2><span class="stamp">Private project</span><h3>WebChrome</h3><p>WebChrome is a <strong>high-performance cloud browser</strong> for people and agents. Chromium runs the page in the cloud and sends Skia drawing commands, fonts and images to a client that redraws it at the local display resolution. The browser SDK lets agents observe the page and interact with that same session.</p></header>
-<figure class="project-art"><a href="../gallery/webchrome-schematic.webp"><img src="../gallery/webchrome-schematic.webp" alt="Cloud Chromium sends Skia drawing commands and cached resources to a local client, which redraws the page."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="1000flow-aaas" data-alt="1000flow AaaS — 1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome."><a class="project-entry" href="https://agent.1000flow.com/"><h3>1000flow AaaS</h3><span aria-hidden="true">↗</span></a><p>1000flow AaaS is a workbench for cross-border trade. Teams trace market findings to public sources, turn completed contracts into reusable templates, and reconcile invoices against contract lines in Feishu Base. A reviewer approves each proposed allocation before write-back. Unmatched amounts become follow-up tasks, and a receipt records the outcome.</p></header>
-<figure class="project-art"><a href="gallery/aaas.webp"><img src="gallery/aaas.webp" alt="1000flow trade workflow: trace market sources, review contract and invoice lines, and approve a Feishu write-back."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="scene-renderer" data-alt="Scene Renderer — This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics."><a class="project-entry" href="https://github.com/SleepinWei/Scene-Renderer"><h3>Scene Renderer</h3><span aria-hidden="true">↗</span></a><p>This C++17 graphics testbed grew out of a course project at Tongji University. Metal and Vulkan render terrain and water in real time. An offline path tracer renders the same scenes on CPU or GPU, adding effects such as fur and pool caustics.</p></header>
-<figure class="project-art"><a href="../scene-renderer-cover-v3.jpg"><img src="../scene-renderer-cover-v3.jpg" alt="Scene Renderer gallery of underwater caustics, path-traced rabbit fur, a procedural forest, and a sunlit pool."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="wechatbot" data-alt="WeChatBot — Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents."><a class="project-entry" href="../wechatbot-inbox.webp"><h3>WeChatBot</h3><span aria-hidden="true">↗</span></a><p>Collects photos of financial documents from WeChat groups and extracts document numbers, dates and amounts into a local OCR inbox. Reviewers filter by document type and check the extracted fields beside the source photo. The preview uses synthetic documents.</p></header>
-<figure class="project-art"><a href="gallery/wechatbot.webp"><img src="gallery/wechatbot.webp" alt="Illustrated workflow from document photos in a chat, through OCR field extraction, to local side-by-side review."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="our-where" data-alt="Our Where — Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision."><a class="project-entry" href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/"><h3>Our Where</h3><span aria-hidden="true">↗</span></a><p>Brings friends’ trip photos into a private shared map. Members can revisit a location through clustered pins or filter the map to see one person’s photos. On their own device, they can hide photos or reduce location precision.</p></header>
-<figure class="project-art"><a href="../our-where-preview.jpg"><img src="../our-where-preview.jpg" alt="Our Where app showing a shared trip map and photo clusters on a phone."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="jev-longseq" data-alt="Hackathon projects. Jev LongSeq — An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected."><h2>Hackathon projects</h2><a class="project-entry" href="https://github.com/SleepinWei/Jev-LongSeq"><h3>Jev LongSeq</h3><span aria-hidden="true">↗</span></a><p>An LLM guides the task at key stages while Jev handles the browser actions in between. When a task has an explicit success condition, Jev reads back the saved change to verify it. Trace Studio replays the actions and decisions so a failed step can be inspected.</p></header>
-<figure class="project-art"><a href="gallery/jev-longseq.webp"><img src="gallery/jev-longseq.webp" alt="Illustration of a browser action, reading back the saved result, and replaying the decision trace in Trace Studio."></a></figure>
-</section>
-<section class="exhibit">
-<header class="project-copy" data-slice="valleytown" data-alt="ValleyTown — A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships."><a class="project-entry" href="https://sleepinwei.github.io/ValleyTown/"><h3>ValleyTown</h3><span aria-hidden="true">↗</span></a><p>A shared HD-2D town with 24 residents who remember conversations, gifts and invitations. In model mode, Jev chooses from the actions and conversation options available to each resident. Decision Lab links those choices to the events that shaped their relationships.</p></header>
-<figure class="project-art"><a href="gallery/valleytown.webp"><img src="gallery/valleytown.webp" alt="ValleyTown’s shared HD-2D town with a resident selected and the simulation controls visible."></a></figure>
-</section>
-<a id="contact" class="contact" data-slice="contact" href="https://github.com/SleepinWei/SleepinWei/issues" data-alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."><div><h2>Contact</h2><p>Project questions and collaboration ideas</p></div><b>Open a GitHub issue ↗</b></a>
+<div class="sources" aria-label="Open source repositories" data-row>
+<a href="https://github.com/SleepinWei/Scene-Renderer" data-slice="repo-renderer" data-alt="Scene Renderer source code"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.7 5.5 1.5 10l4.2 4.5m8.6-9 4.2 4.5-4.2 4.5M12 3 8 17"/></svg>Scene Renderer<b aria-hidden="true">↗</b></a>
+<a href="https://github.com/SleepinWei/Jev-LongSeq" data-slice="repo-jev" data-alt="Jev LongSeq source code"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.7 5.5 1.5 10l4.2 4.5m8.6-9 4.2 4.5-4.2 4.5M12 3 8 17"/></svg>Jev LongSeq<b aria-hidden="true">↗</b></a>
+<a href="https://github.com/SleepinWei/ValleyTown" data-slice="repo-town" data-alt="ValleyTown source code"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.7 5.5 1.5 10l4.2 4.5m8.6-9 4.2 4.5-4.2 4.5M12 3 8 17"/></svg>ValleyTown<b aria-hidden="true">↗</b></a>
+</div>
+<a class="project" href="../gallery/webchrome-schematic.webp" data-slice="webchrome" data-alt="WebChrome. People and agents share a cloud browser session. Chromium sends Skia drawing commands, fonts and images to a local client that redraws the page at the display’s native resolution. Diagram." id="featured-projects">
+<div class="kicker">Browser systems · Private project</div>
+<div class="line"><h3>WebChrome</h3><span class="action">Diagram ↗</span></div>
+<p>People and agents share a cloud browser session. Chromium sends Skia drawing commands, fonts and images to a local client that redraws the page at the display’s native resolution.</p></a>
+<a class="art" href="../gallery/webchrome-schematic.webp"><img src="../gallery/webchrome-schematic.webp" alt="Cloud Chromium sends drawing commands and cached resources to the local client."></a>
+<a class="project" href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md" data-slice="scene-renderer" data-alt="Scene Renderer. I use Metal and Vulkan to render water and terrain in real time. A CPU or GPU path tracer lets me study fur, fog and light passing through water in the same scenes. Gallery.">
+<div class="kicker">Computer graphics · C++17</div>
+<div class="line"><h3>Scene Renderer</h3><span class="action">Gallery ↗</span></div>
+<p>I use Metal and Vulkan to render water and terrain in real time. A CPU or GPU path tracer lets me study fur, fog and light passing through water in the same scenes.</p></a>
+<a class="art" href="https://github.com/SleepinWei/Scene-Renderer"><img src="../scene-renderer-cover-v3.jpg" alt="Scene Renderer cover montage of underwater lighting, rabbit fur, a procedural forest and pool caustics."></a>
+<a class="project" href="https://github.com/SleepinWei/Jev-LongSeq" data-slice="jev-longseq" data-alt="Jev LongSeq. An LLM guides Jev through long browser tasks. Jev checks saved changes by reading the record again. In Trace Studio, I can replay each decision alongside the page the agent saw. Source.">
+<div class="kicker">Browser agents · Python</div>
+<div class="line"><h3>Jev LongSeq</h3><span class="action">Source ↗</span></div>
+<p>An LLM guides Jev through long browser tasks. Jev checks saved changes by reading the record again. In Trace Studio, I can replay each decision alongside the page the agent saw.</p></a>
+<a class="art" href="../jev-longseq-trace.webp"><img src="../jev-longseq-trace.webp" alt="Trace Studio replay of the catalog task, showing the saved field, action history and decision inspector."></a>
+<div id="demos" class="group" data-slice="demos" data-alt="Live demos"><h2>Live demos</h2></div>
+<a class="demo" data-slice="1000flow-aaas" data-alt="1000flow AaaS. Match an invoice to a contract, review the proposed amounts and see how the system flags gaps before it updates Feishu. Open public demo." href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">
+<div><div class="kicker">Trade operations</div><h3>1000flow AaaS</h3>
+<p>Match an invoice to a contract, review the proposed amounts and see how the system flags gaps before it updates Feishu.</p><span class="action">Open public demo ↗</span></div>
+<img src="../ledgerask-aaas-demo.webp" alt="Invoice and contract matching in 1000flow.">
+</a>
+<a class="demo" data-slice="valleytown" data-alt="ValleyTown. In this HD-2D town, 24 residents remember who gave them a gift or invited them over. Decision Lab shows how those memories shape their choices. Visit the town." href="https://sleepinwei.github.io/ValleyTown/">
+<div><div class="kicker">Agents · Three.js</div><h3>ValleyTown</h3>
+<p>In this HD-2D town, 24 residents remember who gave them a gift or invited them over. Decision Lab shows how those memories shape their choices.</p><span class="action">Visit the town ↗</span></div>
+<img src="gallery/valleytown.webp" alt="Shared town view showing a selected resident and their neighbors.">
+</a>
+<div class="sources previews" aria-label="Full-size screenshots" data-row>
+<a href="../ledgerask-aaas-demo.webp" data-slice="preview-trade" data-alt="View the 1000flow screenshot">1000flow screenshot <b aria-hidden="true">↗</b></a>
+<a href="gallery/valleytown.webp" data-slice="preview-town" data-alt="View the ValleyTown screenshot">ValleyTown screenshot <b aria-hidden="true">↗</b></a>
+</div>
+<a id="contact" class="contact" data-slice="contact" href="https://github.com/SleepinWei/SleepinWei/issues" data-alt="Contact OctopusZ. Open a public GitHub issue for project questions or collaboration."><div><h2>Contact</h2><p>Project questions and collaboration ideas</p></div><b>Open a public issue ↗</b></a>
 <details id="project-notes" class="reference">
-<summary><picture><img src="../observatory/notebook.png" width="38" height="38" align="center" alt=""></picture> &nbsp;<strong>Project notes &amp; demos</strong></summary>
+<summary><picture><img src="notebook.png" width="32" height="32" align="center" alt=""></picture> &nbsp;<strong>More projects &amp; notes</strong></summary>
 
 <blockquote>
 <p><strong>Jump to</strong><br>
-<a href="#notes-webchrome">WebChrome</a>&nbsp;· <a href="#notes-1000flow-aaas">1000flow&nbsp;AaaS</a>&nbsp;· <a href="#notes-scene-renderer">Scene&nbsp;Renderer</a>&nbsp;· <a href="#notes-wechatbot">WeChatBot</a>&nbsp;· <a href="#notes-our-where">Our&nbsp;Where</a>&nbsp;· <a href="#notes-jev-longseq">Jev&nbsp;LongSeq</a>&nbsp;· <a href="#notes-valleytown">ValleyTown</a>&nbsp;· <a href="#notes-profile-and-tools">Profile&nbsp;&amp;&nbsp;tools</a></p>
+<a href="#notes-webchrome">WebChrome</a>&nbsp;· <a href="#notes-scene-renderer">Scene&nbsp;Renderer</a>&nbsp;· <a href="#notes-jev-longseq">Jev&nbsp;LongSeq</a>&nbsp;· <a href="#notes-1000flow-aaas">1000flow&nbsp;AaaS</a>&nbsp;· <a href="#notes-valleytown">ValleyTown</a>&nbsp;· <a href="#notes-our-where">Our&nbsp;Where</a>&nbsp;· <a href="#notes-wechatbot">WeChatBot</a>&nbsp;· <a href="#notes-profile-and-tools">Profile&nbsp;&amp;&nbsp;tools</a></p>
 </blockquote>
 
-<h2 id="notes-featured-work">Featured work</h2>
+<h2>Selected projects</h2>
 
 <h3 id="notes-webchrome">WebChrome</h3>
 
@@ -154,18 +211,7 @@ dt{font-weight:bold}dd{color:var(--muted)}
   <li><strong>Rendering.</strong> The client receives Skia drawing commands and reuses cached fonts and images across frames.</li>
   <li><strong>Browser control.</strong> An agent can use the SDK to observe the page and interact with the same browser session.</li>
 </ul>
-<p><a href="../gallery/webchrome-schematic.webp">View&nbsp;the&nbsp;rendering&nbsp;diagram</a></p>
-
-<h3 id="notes-1000flow-aaas">1000flow AaaS</h3>
-
-<p>A cross-border trade workbench for researching markets, preparing contracts and matching invoice lines to contract lines.</p>
-<ul>
-  <li><strong>Market research.</strong> Follow a citation to check a product specification or quoted unit.</li>
-  <li><strong>Contract templates.</strong> Review the clauses, fields and formulas in a completed contract, then reuse the template to generate a PDF.</li>
-  <li><strong>Invoice review.</strong> Approve allocations before writing them to Feishu Base. Unmatched amounts become follow-ups. A receipt and a read-back check help verify the write.</li>
-  <li><strong>Shipment documents.</strong> A locally verified workflow produces a commercial invoice and packing list from the same approved batch, in PDF and Excel.</li>
-</ul>
-<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">Replay&nbsp;a&nbsp;reviewed&nbsp;trade&nbsp;case</a>&nbsp;· <a href="https://agent.1000flow.com/">Open&nbsp;the&nbsp;workbench</a>&nbsp;· <a href="../ledgerask-aaas-demo.webp">View&nbsp;the&nbsp;review&nbsp;screen</a></p>
+<p><a href="../gallery/webchrome-schematic.webp">Rendering&nbsp;diagram</a>&nbsp;· <a href="../virtual-desktop-native-preview-20261030.png">Related&nbsp;Virtual&nbsp;Desktop&nbsp;experiment</a>&nbsp;· <a href="../virtual-desktop-preview.sources.md">Capture&nbsp;notes</a></p>
 
 <h3 id="notes-scene-renderer">Scene Renderer</h3>
 
@@ -174,27 +220,7 @@ dt{font-weight:bold}dd{color:var(--muted)}
   <li><strong>Real time.</strong> Metal and Vulkan share a rendering interface for lighting, procedural terrain, water and GPU-driven geometry LOD.</li>
   <li><strong>Offline.</strong> CPU and GPU path tracers render fur, participating media and the caustics at the bottom of a pool.</li>
 </ul>
-<p><a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Browse&nbsp;the&nbsp;rendering&nbsp;gallery</a>&nbsp;· <a href="https://github.com/SleepinWei/Scene-Renderer">Source&nbsp;code</a>&nbsp;· <a href="../scene-renderer-cover-v3.jpg">Full-size&nbsp;render</a>&nbsp;· <a href="../scene-renderer-cover-v3.sources.md">Image&nbsp;credits</a></p>
-
-<h3 id="notes-wechatbot">WeChatBot</h3>
-
-<p>Turns financial documents shared as photos in WeChat groups into a local inbox for bookkeeping.</p>
-<ul>
-  <li><strong>Capture.</strong> OCR extracts document numbers, dates and amounts from incoming photos.</li>
-  <li><strong>Review.</strong> Filter the inbox by document type and compare the extracted fields with the original photo. The demo uses synthetic documents.</li>
-</ul>
-<p><a href="../wechatbot-inbox.webp">View&nbsp;the&nbsp;OCR&nbsp;inbox</a></p>
-
-<h3 id="notes-our-where">Our Where</h3>
-
-<p>A private shared map that brings friends’ trip photos together. Open a cluster of pins to revisit a place, browse the photo roll or filter by the friend who took the picture.</p>
-<ul>
-  <li><strong>Sharing.</strong> Members import photos into a space shared with the people they choose.</li>
-  <li><strong>Privacy.</strong> Members can hide photos or reduce location precision on their own device.</li>
-</ul>
-<p><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Explore&nbsp;the&nbsp;photo&nbsp;map</a>&nbsp;· <a href="https://testflight.apple.com/join/T3RZgGg7">iOS&nbsp;beta</a>&nbsp;· <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android&nbsp;beta</a>&nbsp;· <a href="../our-where-preview.jpg">App&nbsp;preview</a></p>
-
-<h2 id="notes-hackathon-projects">Hackathon projects</h2>
+<p><a href="https://github.com/SleepinWei/Scene-Renderer/blob/main/docs/rendering-gallery.md">Browse&nbsp;the&nbsp;rendering&nbsp;gallery</a>&nbsp;· <a href="https://github.com/SleepinWei/Scene-Renderer">Source&nbsp;code</a>&nbsp;· <a href="../scene-renderer-cover-v3.jpg">Cover&nbsp;montage</a>&nbsp;· <a href="../scene-renderer-cover-v3.sources.md">Image&nbsp;credits</a></p>
 
 <h3 id="notes-jev-longseq">Jev LongSeq</h3>
 
@@ -205,6 +231,19 @@ dt{font-weight:bold}dd{color:var(--muted)}
 </ul>
 <p><a href="../jev-longseq-trace.webp">View&nbsp;the&nbsp;Trace&nbsp;Studio&nbsp;screen</a>&nbsp;· <a href="https://github.com/SleepinWei/Jev-LongSeq">Source&nbsp;code</a></p>
 
+<h2>Interactive projects</h2>
+
+<h3 id="notes-1000flow-aaas">1000flow AaaS</h3>
+
+<p>A cross-border trade workbench for researching markets, preparing contracts and matching invoice lines to contract lines.</p>
+<ul>
+  <li><strong>Market research.</strong> Follow a citation to check a product specification or quoted unit.</li>
+  <li><strong>Contract templates.</strong> Review the clauses, fields and formulas in a completed contract, then reuse the template to generate a PDF.</li>
+  <li><strong>Invoice review.</strong> Approve allocations before writing them to Feishu Base. Unmatched amounts become follow-ups. A receipt and a read-back check help verify the write.</li>
+  <li><strong>Shipment documents.</strong> A locally verified workflow produces a commercial invoice and packing list from the same approved batch, in PDF and Excel.</li>
+</ul>
+<p><a href="https://agent.1000flow.com/demo?task=9be608fc-6d79-4640-a3d4-e812eb3767e0&amp;view=chat">Try&nbsp;invoice&nbsp;matching</a>&nbsp;· <a href="https://agent.1000flow.com/">Open&nbsp;the&nbsp;workbench</a>&nbsp;· <a href="../ledgerask-aaas-demo.webp">View&nbsp;the&nbsp;review&nbsp;screen</a></p>
+
 <h3 id="notes-valleytown">ValleyTown</h3>
 
 <p>An HD-2D town where 24 residents remember conversations, gifts and invitations. Those memories shape whom they approach and how their relationships develop.</p>
@@ -212,7 +251,31 @@ dt{font-weight:bold}dd{color:var(--muted)}
   <li><strong>Simulation.</strong> In model mode, Jev chooses each resident’s next action or conversation from the options available in the town.</li>
   <li><strong>Decision Lab.</strong> Inspect a resident’s choice and trace it back to the encounters recorded in their history.</li>
 </ul>
-<p><a href="https://sleepinwei.github.io/ValleyTown/">Visit&nbsp;the&nbsp;town</a>&nbsp;· <a href="https://github.com/SleepinWei/ValleyTown">Source&nbsp;code</a>&nbsp;· <a href="https://raw.githubusercontent.com/SleepinWei/ValleyTown/main/docs/images/shared-viewer.png">Town&nbsp;preview</a></p>
+<p><a href="https://sleepinwei.github.io/ValleyTown/">Visit&nbsp;the&nbsp;town</a>&nbsp;· <a href="https://github.com/SleepinWei/ValleyTown">Source&nbsp;code</a>&nbsp;· <a href="gallery/valleytown.webp">Town&nbsp;preview</a></p>
+
+<h2>More projects</h2>
+
+<h3 id="notes-our-where">Our Where</h3>
+
+<p>A private shared map that brings friends’ trip photos together. Open a cluster of pins to revisit a place, browse the photo roll or filter by the friend who took the picture.</p>
+<ul>
+  <li><strong>Sharing.</strong> Members import photos into a space shared with the people they choose.</li>
+  <li><strong>Privacy.</strong> Members can hide photos or reduce location precision on their own device.</li>
+</ul>
+<p><a href="https://memorybridge-photo-map-zhuyunwei123456-8595.vercel.app/">Explore&nbsp;the&nbsp;photo&nbsp;map</a>&nbsp;· <a href="https://testflight.apple.com/join/T3RZgGg7">iOS&nbsp;beta</a>&nbsp;· <a href="https://github.com/SleepinWei/our-where-releases/releases/latest">Android&nbsp;beta</a>&nbsp;· <a href="../our-where-preview.jpg">App&nbsp;preview</a></p>
+
+<p><a href="../our-where-preview.jpg"><img width="100%" src="../our-where-preview.jpg" alt="Shared photo map and trip gallery on a phone."></a></p>
+
+<h3 id="notes-wechatbot">WeChatBot</h3>
+
+<p>Turns financial documents shared as photos in WeChat groups into a local inbox for bookkeeping.</p>
+<ul>
+  <li><strong>Capture.</strong> OCR extracts document numbers, dates and amounts from incoming photos.</li>
+  <li><strong>Review.</strong> Filter the inbox by document type and compare the extracted fields with the original photo. The demo uses synthetic documents.</li>
+</ul>
+<p><a href="../wechatbot-inbox.webp">View&nbsp;the&nbsp;OCR&nbsp;inbox</a></p>
+
+<p><a href="../wechatbot-inbox.webp"><img width="100%" src="../wechatbot-inbox.webp" alt="OCR review inbox with synthetic financial documents."></a></p>
 
 <h2 id="notes-profile-and-tools">Profile and tools</h2>
 
@@ -226,10 +289,4 @@ dt{font-weight:bold}dd{color:var(--muted)}
 </ul>
 
 </details>
-<section id="github-stats" class="panel stats" data-slice="stats-label" data-alt="GitHub Stats"><h2>GitHub Stats</h2></section>
-<div class="stats-cards" align="center">
-<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=SleepinWei&amp;theme=gruvbox_light" width="100%" align="top" alt="Contribution activity over the past year"></a></div>
-<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=SleepinWei&amp;theme=gruvbox_light" width="400" align="top" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to"></a> <a href="https://github.com/SleepinWei?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=SleepinWei&amp;theme=gruvbox_light" width="400" align="top" alt="Most-used repository languages by repository count"></a></div>
-<div><a href="https://github.com/SleepinWei?tab=overview"><img src="https://streak-stats.demolab.com/?user=SleepinWei&amp;background=FFF4DF&amp;border=B8AE94&amp;stroke=B8AE94&amp;ring=B9552A&amp;fire=B9552A&amp;currStreakNum=164941&amp;sideNums=164941&amp;currStreakLabel=164941&amp;sideLabels=164941&amp;dates=56675F" width="560" align="top" alt="Total contributions and current and longest contribution streaks"></a></div>
-</div>
 </main></body></html>
